@@ -1,0 +1,15 @@
+=== ZERO-FLOAT CLOSURE OF BASE-10 BRANCH A2 AT b1 = 1, m3 = 4: PART 1 + TIERS A-C (ALL m2 >= 2 -> INF) ===
+Structural reduction: Case A2 & Case B 100% closed (0 solutions); F = 0, J <= 1, v2(b3) != 2, b3 >= 5163
+Case A1 admissible b3 count: 4,017 | Total Case-A1 (b3, c2) pairs: 6,976
+Tier AC coverage: 5,791/6,976 pairs (83.01%) | Fully sealed admissible b3: 2,893/4,017 (72.02%)
+  - 100% of 8 | b3 (580/580 admissible b3, 911/911 pairs) -> combined with v2(b3) != 2 and b1 = 2,
+    100% of 4 | b3 across ALL of Branch A2 m3 = 4 (all b1 in {1, 2}, all m2 >= 2 -> inf) is sealed
+  - 100% of c2_odd = 1 across ALL 4,017 admissible b3 (4,017/4,017 pairs)
+[PART 1: 2 <= m2 <= 11 + 4 boundary slices] b2_tested=82,576, quad_checked=5,978, SURVIVORS=0, elapsed=5.25s
+[PART 2: m2 >= 12 -> inf (Tier AC, 5,791/5,791 pairs)]
+  Tier A  (c2_odd = 1, all 4,017 b3):    pairs=4,017, qs_passed=     5,277, effective_tuples=     3,911,291, dll_survivors=    0, REAL_SURVIVORS=0
+  Tier B1 (16 | b3, c2_odd > 1):        pairs=  145, qs_passed= 7,572,494, effective_tuples= 9,963,864,498, dll_survivors=1,340, REAL_SURVIVORS=0
+  Tier B2 (8 || b3, c2_odd > 1):        pairs=  186, qs_passed=24,476,456, effective_tuples=33,714,987,368, dll_survivors=4,557, REAL_SURVIVORS=0
+  Tier C  (4 !| b3, light shared p=1m4): pairs=1,443, qs_passed=47,005,238, effective_tuples= 8,213,740,852, dll_survivors=1,712, REAL_SURVIVORS=0
+  Tier AC Total:                        pairs=5,791, qs_passed=79,059,465, effective_tuples=51,896,504,009, dll_survivors=7,609, REAL_SURVIVORS=0, workers=4, elapsed=3206.25s
+=== TOTAL: REAL_SURVIVORS=0, ZERO_FLOATS=YES, elapsed=3211.77s ===

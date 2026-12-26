@@ -16,7 +16,7 @@ This repository collects a curated, self-contained set of results on the conject
 1. **Multi-base atlas and general-base obstructions:** 215 verified coprime solutions across 31 integer bases, showing that **base 10 is the unique unsolved base for $`2 \le \beta \le 16`$**, together with structural obstructions explaining why base 10 behaves differently from neighboring bases.
 2. **Proportional-prefix closures ($`a_1 / b_1 = a_2 / b_2`$):** all-base divisibility and digit-ordering theorems, an elementary zero-computation closure of all even denominator digit lengths $`e \ge 2`$ in base 10, and an exact closure of all $`1 \le e \le 20`$ ($`b_1 = b_2 < 10^{20}`$).
 3. **One-digit prefix bounds and closures ($`1 \le b_1, b_2 \le 9`$):** an explicit effective exponential bound $`10^k < 10^9 \cdot (3.99987)^m`$ via Bugeaud–Laurent (1996), plus zero-float closure of all 10 surviving mixed-sign singletons through $`e_3 \le 500`$.
-4. **Branch A2 infinite-family closure ($`b_1 = 2, m_3 = 4`$):** zero-float closure across all $`m_2 \ge 2 \to \infty`$ (19.33 billion effective tuples, zero survivors).
+4. **Branch A2 infinite-family closures ($`m_3 = 4`$, all $`m_2 \ge 2 \to \infty`$):** zero-float closure of 100% of $`b_1 = 2`$ (19.33B effective tuples) plus Part 1 & Tiers A–C of $`b_1 = 1`$ (`5,791 / 6,976` pairs = `83.0%`, 51.90B effective tuples, zero survivors) — sealing **100% of $`4 \mid b_3`$ across all of Branch A2 $`m_3 = 4`$** and 100% of $`c_{2,\mathrm{odd}} = 1`$ (71.23 billion effective tuples total, zero floats).
 5. **Lean 4 highlights (`lean/`):** a compact, standalone set of 4 modules (~1,400 lines, zero `sorry`, standard axioms only) certifying the immutable base-10 problem specification, all-base proportional-prefix theorems, general-base infinite-family obstructions ($`4 \mid \beta`$ and $`\beta = 4^r`$), and 99 coprime solutions in bases 8, 15, 16, 18, and 23.
 
 ---
@@ -34,7 +34,8 @@ Results in this repository are grouped into three explicit verification tiers:
 | Atlas of 215 coprime solutions across 28 (+3 chain) bases | $`\beta \in \{2..219\}`$ | **Exact `Fraction` verifier** | [verify_multibase_215.py](verify/verify_multibase_215.py), [multibase_215_solutions.json](data/multibase_215_solutions.json) |
 | Proportional prefix ($`a_1=a_2, b_1=b_2`$): all even $`e \ge 2 \to \infty`$ and all $`1 \le e \le 20`$ closed | Base 10 | **Elementary proof + Exact integer verifier** | [PROPORTIONAL_PREFIX.md](docs/PROPORTIONAL_PREFIX.md), [verify_proportional_prefix.py](verify/verify_proportional_prefix.py) |
 | One-digit prefixes: all 10 mixed-sign singletons closed for $`6 \le e_3 \le 500`$ (all $`k \ge 1`$) | Base 10 | **Exact C + Python (zero floats)** | [verify_singletons10_m6_500.py](verify/verify_singletons10_m6_500.py), [singletons10_m6_500.txt](data/certificates/singletons10_m6_500.txt) |
-| Branch A2 ($`s_3=1, s_2=-1`$) at $`b_1 = 2, m_3 = 4`$, all $`m_2 \ge 2 \to \infty`$ | Base 10 | **Exact C + Python (zero floats)** | [verify_a2_b1_2_m3_4.py](verify/verify_a2_b1_2_m3_4.py), [a2_b1_2_m3_4.txt](data/certificates/a2_b1_2_m3_4.txt) |
+| Branch A2 ($`s_3=1, s_2=-1`$) at $`b_1 = 2, m_3 = 4`$, all $`m_2 \ge 2 \to \infty`$ (100% closed, 19.33B tuples) | Base 10 | **Exact C + Python (zero floats)** | [verify_a2_b1_2_m3_4.py](verify/verify_a2_b1_2_m3_4.py), [a2_b1_2_m3_4.txt](data/certificates/a2_b1_2_m3_4.txt) |
+| Branch A2 at $`b_1 = 1, m_3 = 4`$, Part 1 + Tiers A–C (`5,791/6,976` pairs = 83.0%, 51.90B tuples $`\implies`$ **100% of $`4 \mid b_3`$ & $`c_{2,\mathrm{odd}} = 1`$ across all $`m_3 = 4`$**) | Base 10 | **Exact C + Python (zero floats)** | [verify_a2_b1_1_m3_4.py](verify/verify_a2_b1_1_m3_4.py), [a2_b1_1_m3_4_tierAC.txt](data/certificates/a2_b1_1_m3_4_tierAC.txt) |
 | Effective exponential bound $`10^k < 10^9 \cdot (3.99987)^m`$ ($`\delta = 1.3 \times 10^{-4}`$) for $`1 \le b_1, b_2 \le 9`$ | Base 10 | **Written analytic proof** (Bugeaud–Laurent 1996) | [EFFECTIVE_BOUND.md](docs/EFFECTIVE_BOUND.md) |
 
 ---
@@ -53,17 +54,20 @@ Results in this repository are grouped into three explicit verification tiers:
 │   ├── multibase_215_solutions.json
 │   └── certificates/
 │       ├── singletons10_m6_500.txt
-│       └── a2_b1_2_m3_4.txt
+│       ├── a2_b1_2_m3_4.txt
+│       └── a2_b1_1_m3_4_tierAC.txt
 ├── verify/
 │   ├── run_all.py                  # Unified exact verification suite
 │   ├── verify_multibase_215.py     # Exact Fraction check of all 215 multi-base solutions
 │   ├── verify_proportional_prefix.py
 │   ├── verify_singletons10_m6_500.py
 │   ├── verify_a2_b1_2_m3_4.py
+│   ├── verify_a2_b1_1_m3_4.py
 │   └── kernels/
 │       ├── build_kernels.py        # Cross-platform C shared-library builder (.so/.dll/.dylib)
 │       ├── qr_sieve_12p.c
-│       └── cover_sieve_m34.c
+│       ├── cover_sieve_m34.c
+│       └── cover_sieve_b11_m34.c
 └── lean/                           # Standalone Lean 4.36.0 + Mathlib4 highlights
     ├── lakefile.toml
     ├── lake-manifest.json
@@ -88,10 +92,11 @@ Requires Python 3.10+ (standard library only) and a C compiler (`clang` or `gcc`
 # Build native C kernels (.so on Linux, .dylib on macOS, .dll on Windows)
 python verify/kernels/build_kernels.py
 
-# Run fast verification suite (~3 seconds):
+# Run fast verification suite (~10 seconds):
 #   - all 215 multi-base solutions (exact Fraction)
 #   - proportional prefix 1 <= e <= 20 + Lucas primality witness for p_19
-#   - self-tests for 10-singleton (e3 <= 500) and Branch A2 (b1=2, m3=4) verifiers
+#   - self-tests for 10-singleton (e3 <= 500), Branch A2 (b1=2, m3=4), and
+#     Branch A2 (b1=1, m3=4, incl. full Tier A 4,017/4,017 pairs) verifiers
 python verify/run_all.py
 
 # Optional: full zero-float sweep of all 10 one-digit singletons through e3 <= 500 (~40s)
@@ -99,6 +104,9 @@ python verify/verify_singletons10_m6_500.py
 
 # Optional: full zero-float sweep of Branch A2 b1=2, m3=4 across all m2 >= 2 (~16 min, 6 cores)
 python verify/verify_a2_b1_2_m3_4.py --workers 6
+
+# Optional: full zero-float sweep of Branch A2 b1=1, m3=4 Part 1 + Tiers A-C (~54 min, 4 cores; resume-safe)
+python verify/verify_a2_b1_1_m3_4.py --tier AC --workers 4
 ```
 
 ### 2. Lean 4 Verification

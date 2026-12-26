@@ -1,8 +1,9 @@
 """Unified exact verification runner for the repository.
 
-Default mode (~3s): builds C kernels, checks all 215 multi-base solutions in exact
+Default mode (~10s): builds all 3 C kernels, checks all 215 multi-base solutions in exact
 rational arithmetic, verifies proportional prefix 1 <= e <= 20 (+ Lucas witness for p_19),
-and runs built-in self-tests for the 10-singleton and Branch A2 (b1=2, m3=4) verifiers.
+and runs built-in self-tests for the 10-singleton, Branch A2 (b1=2, m3=4), and
+Branch A2 (b1=1, m3=4, incl. full Tier A 4,017/4,017 pairs) verifiers.
 
 Pass `--full-singletons` to run the full 6 <= e3 <= 500 sweep across all 10 singletons (~40s).
 """
@@ -47,6 +48,10 @@ def main() -> int:
         (
             "verify_a2_b1_2_m3_4.py",
             [sys.executable, str(VERIFY_DIR / "verify_a2_b1_2_m3_4.py"), "--selftest-only"],
+        ),
+        (
+            "verify_a2_b1_1_m3_4.py",
+            [sys.executable, str(VERIFY_DIR / "verify_a2_b1_1_m3_4.py"), "--selftest-only"],
         ),
     ]
 

@@ -49,13 +49,20 @@ For $`m = e_3 \ge 6`$ in Branch A1 ($`g = m - d_3 > 0`$, $`k = d_2 + d_3 - m - 1
 - **Zero-float closure of all 10 surviving mixed-sign singletons for $`6 \le e_3 \le 500`$ (all $`k \ge 1 \to \infty`$):** Exact 2-adic/5-adic Hensel root pinning combined with a 12-prime modular quadratic-residue C sieve (`qr_sieve_12p.c`) and arbitrary-precision Python `isqrt` confirms **0 solutions** across all 10 pairs (`8,332,023` pre-QR candidates $`\to`$ `15,756` QR survivors $`\to`$ `0` solutions in `41.26s`).
 - **Structural barriers on $`(7, 5)`$:** Local congruences (all $`p`$ + real arc) are solvable for all $`m \ge 14`$, the auxiliary discriminant squares $`Q_1, Q_2, Q_3 = \square`$ are exact algebraic consequences of the conic system, and the base residue $`w_0(m) \bmod 2^{2m-12}`$ is non-periodic, ruling out purely local or finite covering-prime closures.
 
-### 2.4 Branch A2 ($`b_1 = 2, m_3 = 4`$, All $`m_2 \ge 2 \to \infty`$)
-See [verify_a2_b1_2_m3_4.py](../verify/verify_a2_b1_2_m3_4.py) and [a2_b1_2_m3_4.txt](../data/certificates/a2_b1_2_m3_4.txt).
+### 2.4 Branch A2 ($`m_3 = 4`$, All $`m_2 \ge 2 \to \infty`$)
+See [verify_a2_b1_2_m3_4.py](../verify/verify_a2_b1_2_m3_4.py), [a2_b1_2_m3_4.txt](../data/certificates/a2_b1_2_m3_4.txt), [verify_a2_b1_1_m3_4.py](../verify/verify_a2_b1_1_m3_4.py), and [a2_b1_1_m3_4_tierAC.txt](../data/certificates/a2_b1_1_m3_4_tierAC.txt).
 
-- Complete zero-float closure of Branch A2 with $`b_1 = 2`$, $`m_3 = 4`$ across **all** $`m_2 \ge 2 \to \infty`$:
+- **Complete zero-float closure at $`b_1 = 2, m_3 = 4`$ (all $`m_2 \ge 2 \to \infty`$):**
   - **Case A2 & Case B** (9 surviving $`(m_2, b_2, b_3)`$ triples): 0 solutions (`< 0.1s`).
   - **Case A1, Part 1 ($`2 \le m_2 \le 11`$)**: 195 admissible $`b_3`$, 1,820 tested $`b_2`$, 231 exact quadratic checks, 0 solutions (`0.84s`).
   - **Case A1, Part 2 ($`m_2 \ge 12 \to \infty`$)**: all 315 admissible $`(b_3, c_2)`$ pairs (49 with $`D_3 = 1`$ and 266 with $`D_3 > 1`$), `53,113,904` $`q`$-values / `19,329,888,384` effective tuples filtered by Stage-1 + Stage-2 period-1440 covering sieve (`cover_sieve_m34.c`) to `2,869` survivors, all eliminated by exact period-10080 prime chains and discrete logarithms (`0` real survivors, `972.96s` on 6 cores).
+- **Structural collapse & 83.0% zero-float closure at $`b_1 = 1, m_3 = 4`$ (all $`m_2 \ge 2 \to \infty`$):**
+  - **Structural reduction:** Unconditionally forces $`5163 \le b_3 \le 9999`$, $`5 \nmid b_2`$ ($`F = 0`$), $`25 \nmid b_3`$ ($`J \le 1`$), $`v_2(b_3) \neq 2`$, and eliminates Case B (26 triples) and Case A2 (27 triples) with 0 solutions — compressing all candidates into Case A1 (`4,017` admissible $`b_3`$, `6,976` $`(b_3, c_2)`$ pairs).
+  - **Case A1, Part 1 ($`2 \le m_2 \le 11`$ + 4 boundary slices for $`b_3 \in \{6144, 8192\}`$):** `82,576` tested $`b_2`$, `5,978` exact quadratic checks, 0 solutions (`5.25s`).
+  - **Case A1, Part 2 ($`m_2 \ge 12 \to \infty`$, Tiers A–C):** `5,791 / 6,976` pairs (**83.01%**, completely sealing `2,893 / 4,017 = 72.02%` of admissible $`b_3`$), `79,059,465` $`q`$-values / **`51,896,504,009` (51.90 billion) effective tuples** filtered by the 22-prime bucketed period-1440 covering sieve (`cover_sieve_b11_m34.c`) to `7,609` survivors, all eliminated by exact period-10080 prime chains and discrete logarithms (`0` real survivors, `3,211.77s` on 4 cores, zero floats).
+  - **Global corollaries across all of Branch A2 $`m_3 = 4`$ ($`\forall b_1 \in \{1, 2\},\ \forall m_2 \ge 2 \to \infty`$):**
+    1. **$`4 \mid b_3`$ is 100% closed** (combining $`b_1 = 2`$, $`v_2(b_3) \neq 2`$, and all `911/911` pairs with $`8 \mid b_3`$ across Tiers A, B1, B2).
+    2. **$`c_{2,\mathrm{odd}} = 1`$ (no shared odd prime $`p \equiv 1 \pmod 4`$ between $`b_2`$ and $`b_3`$) is 100% closed** across all `4,017 / 4,017` admissible $`b_3`$ (Tier A).
 
 ---
 
@@ -64,5 +71,5 @@ See [verify_a2_b1_2_m3_4.py](../verify/verify_a2_b1_2_m3_4.py) and [a2_b1_2_m3_4
 1. **Global base-10 conjecture:** Remains open.
 2. **Proportional prefix ($`a_1 = a_2, b_1 = b_2`$):** Sole remaining base-10 frontier is **odd $`e \ge 21`$** with $`d = e + 1`$, $`0 \le s_3 \le (e-1)/2`$, $`k \mid (10^e + 1) 10^{m_3}`$, $`\mathrm{odd}(k) \equiv 3 \pmod 4`$, and $`10^{m_3 - 1 - e} < k < \frac{5000}{4949} 10^{m_3 - 1 - e}`$.
 3. **One-digit prefixes ($`1 \le b_1, b_2 \le 9`$):** Obtaining an *effective* absolute upper bound on $`e_3`$ (even for fixed $`k = 1`$ on the singleton $`(7, 5)`$) remains open.
-4. **Branch A2 ($`b_1 = 1, m_3 = 4`$):** Structural reduction compresses all candidates to Case A1, where a remaining heavy tier with large shared $`p \equiv 1 \pmod 4 \mid \gcd(b_2, b_3)`$ requires either new theoretical elimination or larger-scale compute.
+4. **Branch A2 ($`b_1 = 1, m_3 = 4`$):** Part 1 and Tiers A–C (`5,791 / 6,976` pairs = `83.0%`, including 100% of $`4 \mid b_3`$ and 100% of $`c_{2,\mathrm{odd}} = 1`$) are closed; the sole remaining open slice is **Tier D** (`1,185` pairs = `17.0%`, all with $`4 \nmid b_3`$ — `797` odd and `388` with $`2 \parallel b_3`$ — and large shared primes $`p \equiv 1 \pmod 4 \mid \gcd(b_2, b_3)`$).
 5. **Multi-base sparsity:** Bases $`\beta = 17`$ (35.92 billion lattice points searched, 0 solutions) and $`\beta = 20`$ (35.01 billion lattice points searched, 0 solutions) remain the only unsolved bases $`\le 20`$ besides $`\beta = 10`$.

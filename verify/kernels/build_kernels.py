@@ -15,6 +15,7 @@ KERNELS_DIR = Path(__file__).resolve().parent
 KERNELS = [
     ("qr_sieve_12p.c", "qr_sieve_12p", ["init_qr12", "sieve_quad_12p"], "init_qr12"),
     ("cover_sieve_m34.c", "cover_sieve_m34", ["init_tables", "sieve_q_range_m34"], "init_tables"),
+    ("cover_sieve_b11_m34.c", "cover_sieve_b11_m34", ["init_tables", "sieve_q_range_b11_m34"], "init_tables"),
 ]
 
 
