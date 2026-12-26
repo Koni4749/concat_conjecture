@@ -31,11 +31,15 @@ def find_compiler() -> tuple[str, list[str]]:
     env_cc = os.environ.get("CC")
     if env_cc:
         extra = [] if os.name == "nt" else ["-fPIC"]
+        if os.name == "nt" and "gcc" in Path(env_cc).stem.lower():
+            extra.append("-static-libgcc")
         return env_cc, extra
     for name in ("clang", "gcc"):
         found = shutil.which(name)
         if found:
             extra = [] if os.name == "nt" else ["-fPIC"]
+            if os.name == "nt" and "gcc" in Path(found).stem.lower():
+                extra.append("-static-libgcc")
             return found, extra
     # Optional Windows fallback: Lean 4 elan-bundled clang via ELAN_HOME or ~/.elan
     if os.name == "nt":

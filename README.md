@@ -1,5 +1,7 @@
 # Three-Term Decimal Concatenation Conjecture
 
+[![Verify](https://github.com/Koni4749/concat_conjecture/actions/workflows/ci.yml/badge.svg)](https://github.com/Koni4749/concat_conjecture/actions/workflows/ci.yml)
+
 ## Problem Statement
 
 Let $`\mathrm{concat}_\beta(x_1, x_2, x_3)`$ denote the base-$`\beta`$ concatenation of three positive integers written without leading zeros (for example, $`\mathrm{concat}_{10}(12, 345, 67) = 1234567`$).
@@ -12,12 +14,17 @@ Let $`\mathrm{concat}_\beta(x_1, x_2, x_3)`$ denote the base-$`\beta`$ concatena
 
 **Current status:** Open. No coprime base-10 solution is known. (Without the coprimality condition $`\gcd(a_i, b_i) = 1`$, base-10 solutions exist, such as $`(3/1)^2 + (58/2)^2 + (72/16)^2 = (35872/1216)^2`$.)
 
-This repository collects a curated, self-contained set of results on the conjecture:
-1. **Multi-base atlas and general-base obstructions:** 215 verified coprime solutions across 31 integer bases, showing that **base 10 is the unique unsolved base for $`2 \le \beta \le 16`$**, together with structural obstructions explaining why base 10 behaves differently from neighboring bases.
-2. **Proportional-prefix closures ($`a_1 / b_1 = a_2 / b_2`$):** all-base divisibility and digit-ordering theorems, an elementary zero-computation closure of all even denominator digit lengths $`e \ge 2`$ in base 10, and an exact closure of all $`1 \le e \le 20`$ ($`b_1 = b_2 < 10^{20}`$).
-3. **One-digit prefix bounds and closures ($`1 \le b_1, b_2 \le 9`$):** an explicit effective exponential bound $`10^k < 10^9 \cdot (3.99987)^m`$ via Bugeaud–Laurent (1996), plus zero-float closure of all 10 surviving mixed-sign singletons through $`e_3 \le 500`$.
-4. **Branch A2 infinite-family closures ($`m_3 = 4`$, all $`m_2 \ge 2 \to \infty`$):** zero-float closure of 100% of $`b_1 = 2`$ (19.33B effective tuples) plus Part 1 & Tiers A–C of $`b_1 = 1`$ (`5,791 / 6,976` pairs = `83.0%`, 51.90B effective tuples, zero survivors) — sealing **100% of $`4 \mid b_3`$ across all of Branch A2 $`m_3 = 4`$** and 100% of $`c_{2,\mathrm{odd}} = 1`$ (71.23 billion effective tuples total, zero floats).
-5. **Lean 4 highlights (`lean/`):** a compact, standalone set of 4 modules (~1,400 lines, zero `sorry`, standard axioms only) certifying the immutable base-10 problem specification, all-base proportional-prefix theorems, general-base infinite-family obstructions ($`4 \mid \beta`$ and $`\beta = 4^r`$), and 99 coprime solutions in bases 8, 15, 16, 18, and 23.
+This repository packages a curated, self-contained set of **Lean 4 kernel proofs**, **zero-float exact C/Python verifiers**, and **analytic bounds** on the conjecture — including **215 verified coprime solutions across 31 integer bases**, an explicit effective bound $`10^k < 10^9 \cdot (3.99987)^m`$ for one-digit prefixes, proportional-prefix infinite-family closures, and **71.23 billion effective tuples** closed with zero survivors across base-10 Branch A2 ($`m_3 = 4`$, sealing 100% of $`b_1 = 2`$ and 100% of $`4 \mid b_3`$ for all $`m_2 \ge 2 \to \infty`$).
+
+### Base $`2 \le \beta \le 20`$ Status at a Glance
+
+Base **10** is the **unique unsolved base in $`2 \le \beta \le 16`$** (and one of only three unsolved bases $`\le 20`$):
+
+| Base $`\beta`$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | **10** | 11 | 12 | 13 | 14 | 15 | 16 | **17** | 18 | 19 | **20** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|:---:|---:|---:|---:|---:|---:|---:|:---:|---:|---:|:---:|
+| Verified solutions | 11 | 6 | 9 | 13 | 1 | 39 | 68 | 2 | **Open** | 4 | 1 | 13 | 2 | 2 | 10 | **0*** | 5 | 1 | **0*** |
+
+*\*Bases 17 (35.92B lattice points) and 20 (35.01B lattice points) remain open after large-scale conic hunts; 15 additional solved bases (12 explicit + 3 chain) appear in $`22 \le \beta \le 1151`$ (see [MULTIBASE_ATLAS.md](docs/MULTIBASE_ATLAS.md)).*
 
 ---
 
