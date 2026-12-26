@@ -1,0 +1,7 @@
+=== COMPLETE ZERO-FLOAT CLOSURE OF BASE-10 BRANCH A2 AT b1 = 2, m3 = 4 (ALL m2 >= 2 -> INF) ===
+Case A2 & Case B: 9 surviving (m2, b2, b3) triples exhausted -> SURVIVORS=0 (elapsed=0.05s)
+Case A1 admissible b3 count: 195 (8376 <= b3 <= 9999, 8 | b3, 25 !| b3)
+Case A1 admissible (b3, c2) pairs: 315 (49 with D3=1, 266 with D3>1 — all verified)
+[Case A1, Part 1: 2 <= m2 <= 11] b2_tested=1,820, quad_checked=231, SURVIVORS=0, elapsed=0.837s
+[Case A1, Part 2: m2 >= 12 -> inf] pairs=315/315, qs_passed=53,113,904, effective_tuples=19,329,888,384, dll_survivors=2,869, REAL_SURVIVORS=0, workers=6, elapsed=972.13s
+=== TOTAL: REAL_SURVIVORS=0, ZERO_FLOATS=YES, elapsed=972.96s ===

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Compiled C shared libraries and object files
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+*.lib
+*.exp
+
+# Lean 4 build cache
+lean/.lake/
+
+# Runtime checkpoints / temporary outputs
+*.tmp
+*_checkpoint.json
+.DS_Store
+Thumbs.db
