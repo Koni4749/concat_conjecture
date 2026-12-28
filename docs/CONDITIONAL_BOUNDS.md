@@ -35,10 +35,10 @@ Put $`U := (10^{e+1} + 1)10^{m_3 + s_3}`$, so $`(t + 1)H - U a = a_3`$. Substitu
 t(t + 2) H^2 - 2(t + 1) U a H + (U^2 + 2 k^2) a^2 = 0.
 ```
 
-Its reduced discriminant divided by $`a^2`$ is **$`S^2 := U^2 - 2 t(t + 2) k^2 \in \mathbb{Z}_{>0}^2`$**, completely eliminating $`b`$. The positive sign $`H = ((t+1)U + S)a / (t(t+2))`$ is forced (giving $`a_3 / a = ((t+1)S + U)/(t(t+2)) > 0`$). Setting $`E := 10^e`$, $`M := 10^{m_3}`$, $`R := 10^{s_3}`$, $`u := 2^{v_2(k)} 5^{v_5(k)}`$, $`k = u k_0`$, $`k_0 t_0 = E + 1`$ ($`\gcd(k_0 t_0, 10) = 1`$), and $`y := S / M \in \mathbb{Z}[1/10]`$ yields:
+Its reduced discriminant divided by $`a^2`$ is **$`S^2 := U^2 - 2 t(t + 2) k^2 \in \mathbb{Z}_{>0}^2`$**, completely eliminating $`b`$. The positive sign $`H = ((t+1)U + S)a / (t(t+2))`$ is forced (giving $`a_3 / a = ((t+1)S + U)/(t(t+2)) > 0`$). Setting $`E := 10^e`$, $`M := 10^{m_3}`$, $`R := 10^{s_3}`$, $`u := 2^{v_2(k)} 5^{v_5(k)}`$, $`k = u k_0`$, $`k_0 t_0 = E + 1`$ ($`\gcd(k_0 t_0, 10) = 1`$), and $`y := S / M \in \mathbb{Z}[1/10]`$ yields the system **(PP)**:
 
 ```math
-k_0 t_0 = E + 1, \qquad y^2 = R^2(10E + 1)^2 - 2(E + 1)^2 - 4\frac{u}{M}(E + 1)k_0. \tag{PP}
+k_0 t_0 = E + 1, \qquad y^2 = R^2(10E + 1)^2 - 2(E + 1)^2 - 4\frac{u}{M}(E + 1)k_0.
 ```
 
 This identity is **100% unconditional** and verified in [verify_conditional_bounds.py](../verify/verify_conditional_bounds.py).
@@ -114,6 +114,8 @@ together with $`10^k < 20{,}893 \cdot 4^m / u_{\mathrm{odd}}`$ ($`m \ge 121, k \
 | **Target: eliminating fixed $`k = 1`$** | Goal | $`O(1)`$ ($`k = 1`$) | — | **`100%`** |
 
 Removing the $`(\log b')^2`$ penalty via continuous frequency integration is a genuine ~1,000× leap in effective $`p`$-adic approximation. Yet even the global cyclotomic Kummer optimum ($`3.8650^m`$) trims only **2.48%** of the exponent strip, and the fixed-$`k = 1`$ core sits strictly **below the `abc` ceiling ($`2^m`$)**.
+
+**Why `abc` gives $`(2 + \varepsilon)^m`$ (and why it does not supersede ATG at concrete $`m`$):** Writing the same 2-adic equation as $`5^{e_5} u_{\mathrm{odd}} + \sigma_5 A_{\mathrm{num}} = 2^{v_2(h) - v_2(F)} q_2`$ ($`q_2 \in \mathbb{Z}`$ odd, $`v_2(h) - v_2(F) \ge m - 9`$, $`2m - 7 \le e_5 \le 2m + 3`$, $`A_{\mathrm{num}} \le 374{,}625`$) and dividing out $`g_0 := \gcd(5^{e_5} u_{\mathrm{odd}}, A_{\mathrm{num}}) \le A_{\mathrm{num}} = O(1)`$ produces a primitive 3-term equation with largest term $`\ge 5^{e_5} u_{\mathrm{odd}} / g_0 = \Omega(5^{2m} u_{\mathrm{odd}})`$ and $`|q_2 / g_0| = O(5^{2m} u_{\mathrm{odd}} / 2^m)`$. Hence $`\mathrm{rad} \le 10\, u_{\mathrm{odd}} A_{\mathrm{num}} |q_2 / g_0| = O(5^{2m} u_{\mathrm{odd}}^2 / 2^m)`$. Applying `abc` ($`\max \ll_\eta \mathrm{rad}^{1+\eta}`$) yields $`5^{2m} u_{\mathrm{odd}} \ll_\eta (5^{2m} u_{\mathrm{odd}}^2 / 2^m)^{1+\eta}`$, so $`u_{\mathrm{odd}} \gg_\varepsilon 2^{(1-\varepsilon)m}`$ and substituting into $`10^k < 20{,}893 \cdot 4^m / u_{\mathrm{odd}}`$ gives $`10^k \ll_\varepsilon (2 + \varepsilon)^m`$ (leaving fixed $`k = 1`$ unreachable). Under the Dec 11 `abc` preprint, however, the implied constant is a 4-fold (Lean) / 6-fold (paper) exponential tower, so for concrete $`m`$ the $`d = 30`$ ATG bound ($`3.8746^m`$, active from $`m \ge 53{,}801`$) still takes effect far earlier.
 
 ---
 

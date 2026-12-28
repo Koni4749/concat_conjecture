@@ -93,10 +93,10 @@ For any surviving odd-$`e \ge 21`$ base-10 proportional-prefix solution with $`U
 t(t + 2) H^2 - 2(t + 1) U a H + (U^2 + 2 k^2) a^2 = 0.
 ```
 
-Hence $`S^2 := U^2 - 2 t(t + 2) k^2 \in \mathbb{Z}_{>0}^2`$, independent of $`b`$. Setting $`y := S / M \in \mathbb{Z}[1/10]`$ gives
+Hence $`S^2 := U^2 - 2 t(t + 2) k^2 \in \mathbb{Z}_{>0}^2`$, independent of $`b`$. Setting $`y := S / M \in \mathbb{Z}[1/10]`$ gives the system **(PP)**:
 
 ```math
-k_0 t_0 = E + 1, \qquad y^2 = R^2(10E + 1)^2 - 2(E + 1)^2 - 4\frac{u}{M}(E + 1)k_0, \tag{PP}
+k_0 t_0 = E + 1, \qquad y^2 = R^2(10E + 1)^2 - 2(E + 1)^2 - 4\frac{u}{M}(E + 1)k_0,
 ```
 
 with $`a_3 / a = ((t + 1)S + U) / (t(t + 2))`$ (the opposite sign yields $`U - (t+1)S < 0`$ since $`S = (1 - o(1))U`$ and $`t \ge 1`$). Verified identically in [verify_conditional_bounds.py](../verify/verify_conditional_bounds.py). $`\blacksquare`$
