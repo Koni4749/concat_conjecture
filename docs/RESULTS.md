@@ -39,6 +39,7 @@ See [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md), [ProportionalPrefix.lean](
 - **Base 10:** Every proportional-prefix solution must satisfy $`d = e + 1`$, $`0 \le s_3 < e / 2`$, $`\mathrm{odd}(k) \equiv 3 \pmod 4`$ unconditionally, and $`e + 3 \le m_3 \le (43 e + 17)/10`$.
 - **All even $`e \ge 2 \to \infty`$ closed (zero computation):** For even $`e = 2r`$, every odd prime factor of $`10^{2r} + 1 = (10^r)^2 + 1^2`$ is $`\equiv 1 \pmod 4`$, forcing $`\mathrm{odd}(k) \equiv 1 \pmod 4`$ — contradicting $`\mathrm{odd}(k) \equiv 3 \pmod 4`$.
 - **All $`1 \le e \le 20`$ ($`b_1 = b_2 < 10^{20}`$) closed (exact integer verifier):** Exhaustive divisor check of $`k \mid (10^e + 1)10^{m_3}`$ across odd $`e \in \{3, 5, \dots, 19\}`$ (using an explicit Lucas primality certificate $`a = 22`$ for the 19-digit factor $`p_{19} = (10^{19}+1)/11`$) leaves zero survivors.
+- **Exact $`b`$-elimination identity `(PP)` (unconditional):** Substituting $`(t+1)H - U a = a_3`$ into $`H^2 - a_3^2 = 2 k^2 a^2`$ cancels $`b`$ completely, yielding $`k_0 t_0 = E + 1`$ and $`y^2 = R^2(10E+1)^2 - 2(E+1)^2 - 4(u/M)(E+1)k_0`$ with $`a_3/a = ((t+1)S + U)/(t(t+2))`$.
 
 ### 2.3 One-Digit Prefixes ($`1 \le b_1, b_2 \le 9`$)
 See [EFFECTIVE_BOUND.md](EFFECTIVE_BOUND.md), [verify_singletons10_m6_500.py](../verify/verify_singletons10_m6_500.py), and [singletons10_m6_500.txt](../data/certificates/singletons10_m6_500.txt).
@@ -63,6 +64,11 @@ See [verify_a2_b1_2_m3_4.py](../verify/verify_a2_b1_2_m3_4.py), [a2_b1_2_m3_4.tx
   - **Global corollaries across all of Branch A2 $`m_3 = 4`$ ($`\forall b_1 \in \{1, 2\},\ \forall m_2 \ge 2 \to \infty`$):**
     1. **$`4 \mid b_3`$ is 100% closed** (combining $`b_1 = 2`$, $`v_2(b_3) \neq 2`$, and all `911/911` pairs with $`8 \mid b_3`$ across Tiers A, B1, B2).
     2. **$`c_{2,\mathrm{odd}} = 1`$ (no shared odd prime $`p \equiv 1 \pmod 4`$ between $`b_2`$ and $`b_3`$) is 100% closed** across all `4,017 / 4,017` admissible $`b_3`$ (Tier A).
+
+### 2.5 Conditional Benchmarks (Separate External-Preprint Tier)
+See [CONDITIONAL_BOUNDS.md](CONDITIONAL_BOUNDS.md) and [verify_conditional_bounds.py](../verify/verify_conditional_bounds.py). Kept strictly separate from the unconditional results above:
+- **Proportional prefix, odd $`e \ge 21`$:** Conditional qualitative finiteness (`Theorem E-PP`) under Vojta **`(V)`** via a general $`\{2,5\}`$-torus resolution; effective cyclotomic Kummer spectral bounds reach only Case B $`\kappa > 0.8049`$ (best) / $`0.9154`$ (worst), with $`e \le 70\text{–}80`$ ($`d=6`$) as $`\kappa \to 1`$.
+- **One-digit prefixes (`Thm R3-C*`):** Conditional on Dec 14 spectral height inequalities, the $`d = 30`$ bound improves Bugeaud–Laurent's $`3.99987^m`$ to **$`3.8746^m`$** ($`m \ge 53{,}801`$, **965×** larger $`\delta`$), and the global variational optimum ($`d = 60, N = 17`$) reaches asymptotic **$`3.8650^m`$** (**1,038×** $`\delta`$, trimming only `2.48%` of the $`k`$-strip). Fixed $`k = 1`$ lies below the classical `abc` ceiling ($`2^m`$).
 
 ---
 

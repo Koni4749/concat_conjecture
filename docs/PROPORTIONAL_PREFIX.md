@@ -82,3 +82,21 @@ Formalized in [ProportionalPrefix.lean](../lean/ConcatConjecture/ProportionalPre
 **Statement.** No coprime base-10 solution satisfies $`a_1 / b_1 = a_2 / b_2`$ with $`b_1 = b_2 < 10^{20}`$ (i.e., $`1 \le e \le 20`$, arbitrary $`a_1, a_3, b_3 \ge 1`$).
 
 **Verification.** Even $`e \in \{2, 4, \dots, 20\}`$ and $`e = 1`$ are closed by Theorem P3. For the 9 odd values $`e \in \{3, 5, 7, 9, 11, 13, 15, 17, 19\}`$, [verify_proportional_prefix.py](../verify/verify_proportional_prefix.py) certifies the complete prime factorizations of $`10^e + 1`$ (including a complete Lucas primality certificate with base $`a = 22`$ for the 19-digit prime $`p_{19} = 909090909090909091 = (10^{19}+1)/11`$, using $`p_{19} - 1 = 2 \cdot 3^4 \cdot 5 \cdot 7 \cdot 13 \cdot 19 \cdot 37 \cdot 52579 \cdot 333667`$) and exhausts all divisors $`k = 2^{v_2} 5^{v_5} k_0`$ ($`k_0 \mid 10^e + 1`$) within the exact rational inequalities of Theorem P3. Zero pairs $`(m_3, k)`$ survive (`< 0.1s`, zero floats). $`\blacksquare`$
+
+---
+
+## Corollary (Exact $`b`$-Elimination Discriminant Identity `(PP)`)
+
+For any surviving odd-$`e \ge 21`$ base-10 proportional-prefix solution with $`U := (10^{e+1} + 1)10^{m_3 + s_3}`$, $`E := 10^e`$, $`M := 10^{m_3}`$, $`R := 10^{s_3}`$, $`u := 2^{v_2(k)} 5^{v_5(k)}`$, and $`k = u k_0`$ ($`k_0 t_0 = E + 1`$, $`\gcd(k_0 t_0, 10) = 1`$), eliminating $`a_3 = (t + 1)H - U a`$ in $`H^2 - a_3^2 = 2 k^2 a^2`$ yields
+
+```math
+t(t + 2) H^2 - 2(t + 1) U a H + (U^2 + 2 k^2) a^2 = 0.
+```
+
+Hence $`S^2 := U^2 - 2 t(t + 2) k^2 \in \mathbb{Z}_{>0}^2`$, independent of $`b`$. Setting $`y := S / M \in \mathbb{Z}[1/10]`$ gives
+
+```math
+k_0 t_0 = E + 1, \qquad y^2 = R^2(10E + 1)^2 - 2(E + 1)^2 - 4\frac{u}{M}(E + 1)k_0, \tag{PP}
+```
+
+with $`a_3 / a = ((t + 1)S + U) / (t(t + 2))`$ (the opposite sign yields $`U - (t+1)S < 0`$ since $`S = (1 - o(1))U`$ and $`t \ge 1`$). Verified identically in [verify_conditional_bounds.py](../verify/verify_conditional_bounds.py). $`\blacksquare`$

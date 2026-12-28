@@ -39,11 +39,12 @@ Results in this repository are grouped into three explicit verification tiers:
 | Symmetric A1 obstruction for $`4 \mid \beta`$ (incl. $`\beta = 4^r, r \ge 1`$) and DD lower-layer closure | General base $`\beta`$ | **Lean 4 kernel** | [GeneralBaseLaws.lean](lean/ConcatConjecture/GeneralBaseLaws.lean) |
 | 99 coprime multi-base solutions (Bases 8, 15, 16, 18, 23) | $`\beta \in \{8, 15, 16, 18, 23\}`$ | **Lean 4 kernel** | [MultiBaseSolutions.lean](lean/ConcatConjecture/MultiBaseSolutions.lean) |
 | Atlas of 215 coprime solutions across 28 (+3 chain) bases | $`\beta \in \{2..219\}`$ | **Exact `Fraction` verifier** | [verify_multibase_215.py](verify/verify_multibase_215.py), [multibase_215_solutions.json](data/multibase_215_solutions.json) |
-| Proportional prefix ($`a_1=a_2, b_1=b_2`$): all even $`e \ge 2 \to \infty`$ and all $`1 \le e \le 20`$ closed | Base 10 | **Elementary proof + Exact integer verifier** | [PROPORTIONAL_PREFIX.md](docs/PROPORTIONAL_PREFIX.md), [verify_proportional_prefix.py](verify/verify_proportional_prefix.py) |
+| Proportional prefix ($`a_1=a_2, b_1=b_2`$): all even $`e \ge 2 \to \infty`$ and all $`1 \le e \le 20`$ closed; exact $`b`$-elimination discriminant identity **`(PP)`** | Base 10 | **Elementary proof + Exact integer verifier** | [PROPORTIONAL_PREFIX.md](docs/PROPORTIONAL_PREFIX.md), [verify_proportional_prefix.py](verify/verify_proportional_prefix.py) |
 | One-digit prefixes: all 10 mixed-sign singletons closed for $`6 \le e_3 \le 500`$ (all $`k \ge 1`$) | Base 10 | **Exact C + Python (zero floats)** | [verify_singletons10_m6_500.py](verify/verify_singletons10_m6_500.py), [singletons10_m6_500.txt](data/certificates/singletons10_m6_500.txt) |
 | Branch A2 ($`s_3=1, s_2=-1`$) at $`b_1 = 2, m_3 = 4`$, all $`m_2 \ge 2 \to \infty`$ (100% closed, 19.33B tuples) | Base 10 | **Exact C + Python (zero floats)** | [verify_a2_b1_2_m3_4.py](verify/verify_a2_b1_2_m3_4.py), [a2_b1_2_m3_4.txt](data/certificates/a2_b1_2_m3_4.txt) |
 | Branch A2 at $`b_1 = 1, m_3 = 4`$, Part 1 + Tiers A–C (`5,791/6,976` pairs = 83.0%, 51.90B tuples $`\implies`$ **100% of $`4 \mid b_3`$ & $`c_{2,\mathrm{odd}} = 1`$ across all $`m_3 = 4`$**) | Base 10 | **Exact C + Python (zero floats)** | [verify_a2_b1_1_m3_4.py](verify/verify_a2_b1_1_m3_4.py), [a2_b1_1_m3_4_tierAC.txt](data/certificates/a2_b1_1_m3_4_tierAC.txt) |
 | Effective exponential bound $`10^k < 10^9 \cdot (3.99987)^m`$ ($`\delta = 1.3 \times 10^{-4}`$) for $`1 \le b_1, b_2 \le 9`$ | Base 10 | **Written analytic proof** (Bugeaud–Laurent 1996) | [EFFECTIVE_BOUND.md](docs/EFFECTIVE_BOUND.md) |
+| Conditional Vojta `(V)` & ATG benchmarks: odd $`e \ge 21`$ finiteness (`Theorem E-PP`); Case B global floor $`\kappa > 0.8049`$; `Thm R3-C*` $`3.8746^m`$ ($`d=30, m \ge 53{,}801`$) / global opt $`3.8650^m`$ ($`d=60`$) | Base 10 | **Conditional** (external Dec 2026 preprints) | [CONDITIONAL_BOUNDS.md](docs/CONDITIONAL_BOUNDS.md), [verify_conditional_bounds.py](verify/verify_conditional_bounds.py) |
 
 ---
 
@@ -55,8 +56,9 @@ Results in this repository are grouped into three explicit verification tiers:
 ├── docs/
 │   ├── RESULTS.md                  # Consolidated results, barriers, and open frontier
 │   ├── MULTIBASE_ATLAS.md          # 31-base atlas and the five base-10 obstructions
-│   ├── PROPORTIONAL_PREFIX.md      # Self-contained proofs of Theorems P1–P4
-│   └── EFFECTIVE_BOUND.md          # Explicit effective bound via Bugeaud–Laurent (1996)
+│   ├── PROPORTIONAL_PREFIX.md      # Self-contained proofs of Theorems P1–P4 + identity (PP)
+│   ├── EFFECTIVE_BOUND.md          # Explicit effective bound via Bugeaud–Laurent (1996)
+│   └── CONDITIONAL_BOUNDS.md       # Conditional (V)/ATG benchmarks (separate from unconditional tier)
 ├── data/
 │   ├── multibase_215_solutions.json
 │   └── certificates/
@@ -64,12 +66,13 @@ Results in this repository are grouped into three explicit verification tiers:
 │       ├── a2_b1_2_m3_4.txt
 │       └── a2_b1_1_m3_4_tierAC.txt
 ├── verify/
-│   ├── run_all.py                  # Unified exact verification suite
+│   ├── run_all.py                  # Unified exact verification suite (zero floats, unconditional)
 │   ├── verify_multibase_215.py     # Exact Fraction check of all 215 multi-base solutions
 │   ├── verify_proportional_prefix.py
 │   ├── verify_singletons10_m6_500.py
 │   ├── verify_a2_b1_2_m3_4.py
 │   ├── verify_a2_b1_1_m3_4.py
+│   ├── verify_conditional_bounds.py # Standalone check for CONDITIONAL_BOUNDS.md (stdlib only)
 │   └── kernels/
 │       ├── build_kernels.py        # Cross-platform C shared-library builder (.so/.dll/.dylib)
 │       ├── qr_sieve_12p.c
@@ -112,6 +115,9 @@ python verify/verify_singletons10_m6_500.py
 # Optional: full zero-float sweep of Branch A2 b1=2, m3=4 across all m2 >= 2 (~16 min, 6 cores)
 python verify/verify_a2_b1_2_m3_4.py --workers 6
 
+# Optional: verify conditional (V)/ATG benchmark formulas (separate from run_all.py; uses floats)
+python verify/verify_conditional_bounds.py
+
 # Optional: full zero-float sweep of Branch A2 b1=1, m3=4 Part 1 + Tiers A-C (~54 min, 4 cores; resume-safe)
 python verify/verify_a2_b1_1_m3_4.py --tier AC --workers 4
 ```
@@ -131,4 +137,6 @@ lake build
 
 - Math Stack Exchange #5138256 (May 2026): *Does the three-term decimal concatenation sum-of-squares equation have a solution?* — https://math.stackexchange.com/questions/5138256/does-the-three-term-decimal-concatenation-sum-of-squares-equation-have-a-solutio
 - Y. Bugeaud and M. Laurent, *Minoration effective de la distance $`p`$-adique entre puissances de nombres algébriques*, J. Number Theory **61** (1996), 311–342.
-- Related independent research corpus on the base-10 Exact Lift formulation: https://github.com/ddy314/decimal-fraction-concatenation-conjecture
+- O. Fujino, *On quasi-Albanese maps* (2024), arXiv:2402.04595.
+- OpenAI `math` repository (Dec 2026 preprints and Lean 4 formalizations: `abc`, Vojta's conjecture, Beal's conjecture / spectral height inequalities on $`\mathbb{P}^1`$) — https://github.com/openai/math (Andrew Sutherland verification logs: `https://math.mit.edu/~drew/{abc,vojta,beal}/`).
+- Related independent research corpus on the base-10 Exact Lift formulation (from which the torus-resolution template and the cyclotomic Kummer spectral-inequality helper bounds cited in [CONDITIONAL_BOUNDS.md](docs/CONDITIONAL_BOUNDS.md) originate — specifically `window-torus.md`, `a2-ray24-kummer.md`, and `a2-ray24-layers.md`): https://github.com/ddy314/decimal-fraction-concatenation-conjecture
