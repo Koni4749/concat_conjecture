@@ -3,6 +3,8 @@
 > **Strict Separation Notice.** Results in Sections 2–5 are **conditional** on external December 2026 preprints (OpenAI 2026-12-11 and 2026-12-14) and are kept strictly separate from the unconditional Lean 4 proofs and zero-float certificates in [RESULTS.md](RESULTS.md), [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md), and [EFFECTIVE_BOUND.md](EFFECTIVE_BOUND.md). Section 1 states an **unconditional** elementary algebraic identity extracted during this analysis.
 >
 > **Verifier:** [verify_conditional_bounds.py](../verify/verify_conditional_bounds.py) (Python 3.10+ standard library only; separate from the zero-float unconditional suite `verify/run_all.py`).
+>
+> **Companion Document:** For the global Branch A2 qualitative `(V)` closure (`A2-V1`–`A2-V6`), the $`X_{\mathrm{kill}}`$ ($`\bar\kappa = -\infty`$) barrier, and unconditional Branch A2 spinoffs (`Prop A2-S10+`, `Cor A2-S10++`), see [A2_GLOBAL_VOJTA.md](A2_GLOBAL_VOJTA.md) and [verify_a2_global_vojta.py](../verify/verify_a2_global_vojta.py).
 
 ---
 
