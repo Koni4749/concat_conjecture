@@ -54,7 +54,7 @@ Formalized in [ProportionalPrefix.lean](../lean/ConcatConjecture/ProportionalPre
 
 ---
 
-## Theorem P3 (Base-10 Structural Collapse and Closure of All Even $`e \ge 2 \to \infty`$)
+## Theorem P3 (Base-10 Structural Collapse and Closure of All Even $`e \ge 2 \to \infty`$ — Lean 4 Certified)
 
 **Statement.** Assume a coprime base-10 solution with $`a_1 = a_2 = a`$ and $`b_1 = b_2 = b`$, and let $`k = b_3 / b`$, $`t = (10^e + 1)10^{m_3} / k`$. Then:
 1. **$`d = e + 1`$** and **$`s_3 \ge 0`$** ($`n_3 \ge m_3`$); moreover $`e \ge 2`$.
@@ -75,37 +75,35 @@ Formalized in [ProportionalPrefix.lean](../lean/ConcatConjecture/ProportionalPre
    - When $`v_2(k) = m_3 - 1`$, $`v_2(t + 2) \ge 5`$ implies $`4 \mid ((10^e+1)5^{m_3} + \mathrm{odd}(k))`$, again forcing $`\mathrm{odd}(k) \equiv 3 \pmod 4`$.
 5. **All even $`e = 2r \ge 2`$ closed in 3 lines:** By Theorem P1, $`k \mid ((10^r)^2 + 1^2) 10^{m_3}`$. Every odd prime divisor of $`(10^r)^2 + 1^2`$ is $`\equiv 1 \pmod 4`$, as is $`5`$. Hence $`\mathrm{odd}(k) \equiv 1 \pmod 4`$, contradicting $`\mathrm{odd}(k) \equiv 3 \pmod 4`$. $`\blacksquare`$
 
----
-
-## Theorem P4 (Exact Zero-Float Closure of All $`1 \le e \le 20`$)
-
-**Statement.** No coprime base-10 solution satisfies $`a_1 / b_1 = a_2 / b_2`$ with $`b_1 = b_2 < 10^{20}`$ (i.e., $`1 \le e \le 20`$, arbitrary $`a_1, a_3, b_3 \ge 1`$).
-
-**Verification.** Even $`e \in \{2, 4, \dots, 20\}`$ and $`e = 1`$ are closed by Theorem P3. For the 9 odd values $`e \in \{3, 5, 7, 9, 11, 13, 15, 17, 19\}`$, [verify_proportional_prefix.py](../verify/verify_proportional_prefix.py) certifies the complete prime factorizations of $`10^e + 1`$ (including a complete Lucas primality certificate with base $`a = 22`$ for the 19-digit prime $`p_{19} = 909090909090909091 = (10^{19}+1)/11`$, using $`p_{19} - 1 = 2 \cdot 3^4 \cdot 5 \cdot 7 \cdot 13 \cdot 19 \cdot 37 \cdot 52579 \cdot 333667`$) and exhausts all divisors $`k = 2^{v_2} 5^{v_5} k_0`$ ($`k_0 \mid 10^e + 1`$) within the exact rational inequalities of Theorem P3. Zero pairs $`(m_3, k)`$ survive (`< 0.1s`, zero floats). $`\blacksquare`$
+Formalized in [ProportionalPrefix.lean](../lean/ConcatConjecture/ProportionalPrefix.lean) (`same_prefix_equal_digits_impossible`, `proportional_prefix_d_eq_e_add_one_and_s3_nonneg`, `proportional_prefix_padic_and_odd_k_mod4`, `proportional_prefix_even_e_false`, `proportional_prefix_odd_e_ge_three`). *(The earlier $`1 \le e \le 20`$ closure — Theorem P4 — is strictly subsumed by Theorem P9 below, which closes all $`1 \le e \le 4{,}000`$ in zero-float arithmetic; the Lucas primality certificate $`a = 22`$ for 19-digit $`p_{19} = (10^{19}+1)/11`$ is verified both in Lean 4 as `pp_prime_p19` and in [verify_proportional_prefix_p5_p9.py](../verify/verify_proportional_prefix_p5_p9.py).)*
 
 ---
 
-## Corollary (Exact $`b`$-Elimination Discriminant Identity `(PP)`)
+## Lemma P0 (Exact $`b`$-Elimination Discriminant Identity `(PP)`, Coprime Odd Reduction & Mod-9 Lock — Lean 4 Certified)
 
-For any surviving odd-$`e \ge 21`$ base-10 proportional-prefix solution with $`U := (10^{e+1} + 1)10^{m_3 + s_3}`$, $`E := 10^e`$, $`M := 10^{m_3}`$, $`R := 10^{s_3}`$, $`u := 2^{v_2(k)} 5^{v_5(k)}`$, and $`k = u k_0`$ ($`k_0 t_0 = E + 1`$, $`\gcd(k_0 t_0, 10) = 1`$), eliminating $`a_3 = (t + 1)H - U a`$ in $`H^2 - a_3^2 = 2 k^2 a^2`$ yields
+For any surviving odd-$`e \ge 3`$ base-10 proportional-prefix solution with $`U := (10^{e+1} + 1)10^{m_3 + s_3}`$, $`E := 10^e`$, $`M := 10^{m_3}`$, $`R := 10^{s_3}`$, $`u := 2^{v_2(k)} 5^{v_5(k)}`$, and $`k = u k_0`$ ($`k_0 t_0 = E + 1`$, $`\gcd(k_0 t_0, 10) = 1`$), eliminating $`a_3 = (t + 1)H - U a`$ in $`H^2 - a_3^2 = 2 k^2 a^2`$ yields
 
 ```math
 t(t + 2) H^2 - 2(t + 1) U a H + (U^2 + 2 k^2) a^2 = 0.
 ```
 
-Hence $`S^2 := U^2 - 2 t(t + 2) k^2 \in \mathbb{Z}_{>0}^2`$, independent of $`b`$. Setting $`y := S / M \in \mathbb{Z}[1/10]`$ gives the system **(PP)**:
+Hence $`S^2 := U^2 - 2 t(t + 2) k^2 \in \mathbb{Z}_{>0}^2`$, independent of $`b`$, with unique positive root $`a_3 / a = ((t + 1)S + U) / (t(t + 2))`$ (the opposite sign gives $`U - (t+1)S < 0`$ since $`2(t+1)^2 k^2 < 2(E+2)^2 M^2 < (10E+1)^2 M^2 \le U^2`$). Setting $`y := S / M \in \mathbb{Z}[1/10]`$ gives the system **(PP)**:
 
 ```math
-k_0 t_0 = E + 1, \qquad y^2 = R^2(10E + 1)^2 - 2(E + 1)^2 - 4\frac{u}{M}(E + 1)k_0,
+k_0 t_0 = E + 1, \qquad y^2 = R^2(10E + 1)^2 - 2(E + 1)^2 - 4\frac{u}{M}(E + 1)k_0.
 ```
 
-with $`a_3 / a = ((t + 1)S + U) / (t(t + 2))`$ (the opposite sign yields $`U - (t+1)S < 0`$ since $`2(t+1)^2 k^2 < U^2`$). Verified identically in [verify_proportional_prefix_p5_p9.py](../verify/verify_proportional_prefix_p5_p9.py) and [verify_conditional_bounds.py](../verify/verify_conditional_bounds.py). $`\blacksquare`$
+Moreover:
+1. **Coprime odd reduction:** Since $`H^2 - a_3^2 = 2 k^2 a^2`$ and $`\gcd(k, H) = 1`$, any prime power $`p^r \parallel \gcd(H, a_3)`$ satisfies $`p \nmid k`$ and $`p^{2r} \mid 2 a^2`$, hence $`p^r \mid a`$; conversely $`p^r \mid \gcd(a, a_3) \implies p^{2r} \mid H^2 \implies p^r \mid H`$. Thus $`g := \gcd(a, a_3) = \gcd(H, a_3)`$. Dividing by $`g`$ gives $`\tilde{H} := H/g`$, $`\tilde{a}_3 := a_3/g`$, $`\tilde{a} := a/g`$ with $`\gcd(\tilde{H}, \tilde{a}_3) = 1`$ and $`\tilde{H}^2 - \tilde{a}_3^2 = 2 k^2 \tilde{a}^2`$, which forces both $`\tilde{H}, \tilde{a}_3`$ odd, $`\gcd(\tilde{H} + \tilde{a}_3, \tilde{H} - \tilde{a}_3) = 2`$, and $`(\tilde{H} + \tilde{a}_3)(\tilde{H} - \tilde{a}_3) = 2 k^2 \tilde{a}^2`$.
+2. **Mod-9 lock:** Since $`E, M, R \equiv 1 \pmod 9`$, reducing **`(PP)`** modulo $`9`$ gives $`S^2 \equiv 11^2 - 2 \cdot 2^2 - 8 k \equiv k + 5 \pmod 9`$, forcing $`k \bmod 9 \in \{2, 4, 5, 8\}`$ (in particular $`3 \nmid k`$).
+
+Formalized in [ProportionalPrefixP5P6.lean](../lean/ConcatConjecture/ProportionalPrefixP5P6.lean) (`proportional_prefix_lemma_P0`) and verified identically in [verify_proportional_prefix_p5_p9.py](../verify/verify_proportional_prefix_p5_p9.py) and [verify_conditional_bounds.py](../verify/verify_conditional_bounds.py). $`\blacksquare`$
 
 ---
 
 ## Extension: Theorems P5–P9 (Zero-Float Verifier: `verify_proportional_prefix_p5_p9.py`)
 
-In what follows, write $`E := 10^e`$, $`M := 10^{m_3}`$, $`R := 10^{s_3}`$, $`k = 2^{v_2} 5^{v_5} k_0`$ ($`\gcd(k_0, 10) = 1`$), $`t_0 := (E + 1) / k_0`$ ($`k_0 t_0 = E + 1`$), $`N := m_3 - v_5`$, $`t = 2^{m_3 - v_2} 5^N t_0`$, and let $`g := \gcd(a, a_3) = \gcd(H, a_3)`$, $`\tilde{a} := a/g`$, $`\tilde{a}_3 := a_3/g`$, $`\tilde{H} := H/g`$. From Lemma P0, $`\tilde{H}, \tilde{a}_3`$ are odd, $`\gcd(\tilde{H}, \tilde{a}_3) = 1`$, $`\gcd(\tilde{H}+\tilde{a}_3, \tilde{H}-\tilde{a}_3) = 2`$, $`(\tilde{H}+\tilde{a}_3)(\tilde{H}-\tilde{a}_3) = 2 k^2 \tilde{a}^2`$, and reducing **`(PP)`** modulo $`9`$ directly yields $`S^2 \equiv k + 5 \pmod 9`$, so $`k \bmod 9 \in \{2, 4, 5, 8\}`$ (in particular $`3 \nmid k`$).
+In what follows, write $`E := 10^e`$, $`M := 10^{m_3}`$, $`R := 10^{s_3}`$, $`k = 2^{v_2} 5^{v_5} k_0`$ ($`\gcd(k_0, 10) = 1`$), $`t_0 := (E + 1) / k_0`$ ($`k_0 t_0 = E + 1`$), $`N := m_3 - v_5`$, $`t = 2^{m_3 - v_2} 5^N t_0`$, and use the coprime odd reduction $`(\tilde{H}, \tilde{a}_3, \tilde{a})`$ and mod-9 lock of Lemma P0 above.
 
 The $`2`$-adic dichotomy of Theorem P3(3) splits all odd-$`e \ge 3`$ solutions into:
 - **Case A:** $`0 \le v_2 \le \lfloor m_3 / 3 \rfloor`$ (forces $`2 \mid (m_3 + v_2)`$);
@@ -113,7 +111,7 @@ The $`2`$-adic dichotomy of Theorem P3(3) splits all odd-$`e \ge 3`$ solutions i
 
 ---
 
-### Theorem P5 (100% Zero-Computation Closure of Case A, All Odd $`e \ge 3 \to \infty`$)
+### Theorem P5 (100% Zero-Computation Closure of Case A, All Odd $`e \ge 3 \to \infty`$ — Lean 4 Certified)
 
 **Statement.** No coprime base-10 proportional-prefix solution with any odd $`e \ge 3`$ lies in Case A ($`0 \le v_2(k) \le \lfloor m_3/3 \rfloor`$). Consequently, **every remaining proportional-prefix solution lies in Case B ($`v_2(k) = m_3 - 1`$)**.
 
@@ -122,9 +120,11 @@ The $`2`$-adic dichotomy of Theorem P3(3) splits all odd-$`e \ge 3`$ solutions i
 2. **Universal $`5`$-adic lock on `(PP)`:** Write $`S^2 = T_1 - T_2`$ with $`T_1 := M^2(R^2(10E+1)^2 - 2(E+1)^2)`$ and $`T_2 := 4k(E+1)M`$. Since $`v_5(T_1) = 2 m_3 > m_3 + v_5 = v_5(T_2)`$ (as $`v_5 \le \lfloor m_3/3 \rfloor`$, $`m_3 \ge 6`$), we obtain $`v_5(S^2) = m_3 + v_5`$ (forcing $`2 \mid (m_3 + v_5)`$, i.e., **$`N`$ is even**) and $`S^2/5^{m_3+v_5} \equiv -4 \cdot 2^{m_3+v_2} k_0 (E+1) \equiv 2^{m_3+v_2} k_0 \pmod 5`$, whence $`(k_0/5) = (-1)^{m_3 + v_2}`$.
 3. **Case A contradiction:** In Case A, $`2 \mid (m_3 + v_2)`$, so $`(k_0/5) = +1`$. Meanwhile $`v_2(T_1) - v_2(T_2) = m_3 - v_2 - 2 + \mathbf{1}_{s_3 \ge 1} \ge 3`$ everywhere except $`(e, m_3, v_2, s_3) = (3, 6, 2, 0)`$, where $`100 < k < \frac{250}{247}\cdot 100 < 102`$ forces odd $`k = 101`$, contradicting $`v_2 = 2`$. Hence $`S^2/2^{m_3+v_2+2} \equiv -5^{m_3+v_5}(E+1)k_0 \equiv -k_0 \pmod 8`$, forcing $`k_0 \equiv 7 \pmod 8`$ and $`(2/k_0) = +1`$. This contradicts $`(2/k_0)(k_0/5) = -1`$. $`\blacksquare`$
 
+Formalized in [ProportionalPrefixP5P6.lean](../lean/ConcatConjecture/ProportionalPrefixP5P6.lean) (`pp_jacobi_lock`, `pp_5adic_valuation_and_unit_lock`, `proportional_prefix_caseA_false`, `proportional_prefix_caseB_forced`).
+
 ---
 
-### Theorem P6 (Case B Exact Locks, Square-Splitting, 13 Certified Infinite 5-Power Towers & Odd $`1 \le m \le 99`$ Classification)
+### Theorem P6 (Case B Exact Locks, Square-Splitting, 13 Certified Infinite 5-Power Towers & Odd $`1 \le m \le 99`$ Classification — Part I & $`\Phi_5`$ Criterion Lean 4 Certified)
 
 **Part I — Exact Structural Locks.** Every remaining base-10 proportional-prefix solution lies in Case B ($`e \ge 3`$ odd, $`v_2(k) = m_3 - 1`$, $`N = m_3 - v_5`$ even, $`t = 2 \cdot 5^N t_0`$) and satisfies:
 1. **Mod-40 lock:** $`(k_0/5) = -1`$, $`k_0 \equiv t_0 \equiv 7 \pmod 8`$, and $`\{k_0 \bmod 40,\; t_0 \bmod 40\} = \{7, 23\}`$ (so $`k_0, t_0 \ge 7`$).
@@ -143,7 +143,7 @@ The $`2`$-adic dichotomy of Theorem P3(3) splits all odd-$`e \ge 3`$ solutions i
 m \in \{1,\; 7,\; 13,\; 19,\; 29,\; 31,\; 43,\; 53,\; 61,\; 67,\; 71,\; 293,\; 641\}.
 ```
 
-Notable certified large primes: 292-digit $`p_{292} = (10^{293}+1)/11`$ (BLS75 Thm 5, $`a = 3`$, 141-digit $`F_1`$) and 640-digit $`p_{640} = (10^{641}+1)/11`$ (BLS75 Thm 5, $`a = 3`$, $`s = 0`$, 320-digit $`F_1 = 10(10^{320}-1)/11`$).
+Notable certified large primes: 292-digit $`p_{292} = (10^{293}+1)/11`$ (BLS75 Thm 5, $`a = 3`$, 141-digit $`F_1`$) and 640-digit $`p_{640} = (10^{641}+1)/11`$ (BLS75 Thm 5, $`a = 3`$, $`s = 0`$, 320-digit $`F_1 = 10(10^{320}-1)/11`$). Part I, the $`\Phi_5`$ tower criterion, and the four small infinite towers $`m \in \{1, 7, 13, 19\}`$ (including `pp_prime_p19`) are formalized in [ProportionalPrefixP5P6.lean](../lean/ConcatConjecture/ProportionalPrefixP5P6.lean) (`proportional_prefix_caseB_locks`, `proportional_prefix_caseB_square_splitting`, `proportional_prefix_phi5_tower_false`, `proportional_prefix_tower_m{1,7,13,19}_false`).
 
 **Part III — 100% Classification of All 50 Odd $`1 \le m \le 99`$.** Every odd $`m \in [1, 99]`$ is classified with zero gaps: **10** multiples of $`5`$, **11** primitive certified tower bases ($`\{1, 7, 13, 19, 29, 31, 43, 53, 61, 67, 71\}`$), and **29** primitive disproved bases each carrying a certified prime $`p \mid (10^m + 1)`$ with $`p \equiv 2, 3 \pmod 5`$ (including $`m = 59`$: $`p_{22} = 1090805842068098677837 \equiv 2`$; $`m = 97`$: $`p_{24} = 102527361354613106010527 \equiv 2`$, $`p_{33} = 323338434891034089173475790125293 \equiv 3`$).
 

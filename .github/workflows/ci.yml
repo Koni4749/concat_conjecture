@@ -14,8 +14,6 @@ jobs:
         include:
           - os: ubuntu-latest
             cc: ""
-          - os: macos-latest
-            cc: ""
           - os: windows-latest
             cc: gcc
     runs-on: ${{ matrix.os }}

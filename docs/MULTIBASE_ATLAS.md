@@ -25,7 +25,6 @@ The dataset [multibase_215_solutions.json](../data/multibase_215_solutions.json)
 Key empirical invariants across all 215 solutions:
 1. **Consecutive coverage $`2 \le \beta \le 16`$:** Every base in $`\{2, 3, \dots, 16\}`$ **except $`\beta = 10`$** admits coprime solutions. Among all bases $`\beta \le 20`$, only **$`\{10, 17, 20\}`$** remain unsolved.
 2. **Global absence of Branch A2:** Zero solutions ($`0 / 215`$) occur in Branch A2 ($`s_3 = 1, s_2 = -1`$) in any base.
-3. **Lean 4 kernel certification:** 99 solutions from five flagship families — Base 8 (68), Base 15 (2), Base 16 (10), Base 18 (5), and Base 23 (14) — are directly certified in [MultiBaseSolutions.lean](../lean/ConcatConjecture/MultiBaseSolutions.lean).
 
 ---
 

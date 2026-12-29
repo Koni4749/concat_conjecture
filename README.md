@@ -14,7 +14,12 @@ Let $`\mathrm{concat}_\beta(x_1, x_2, x_3)`$ denote the base-$`\beta`$ concatena
 
 **Current status:** Open. No coprime base-10 solution is known. (Without the coprimality condition $`\gcd(a_i, b_i) = 1`$, base-10 solutions exist, such as $`(3/1)^2 + (58/2)^2 + (72/16)^2 = (35872/1216)^2`$.)
 
-This repository packages a curated, self-contained set of **Lean 4 kernel proofs**, **zero-float exact C/Python verifiers**, and **analytic bounds** on the conjecture — including **215 verified coprime solutions across 31 integer bases**, an explicit effective bound $`10^k < 10^9 \cdot (3.99987)^m`$ for one-digit prefixes, **unconditional finiteness and $`1 \le e \le 4{,}000`$ closure of proportional prefixes** (Case A 100% closed, 13 infinite $`5`$-power towers, $`\min(k_0, t_0) > 10^{30}`$), and **71.23 billion effective tuples** closed with zero survivors across base-10 Branch A2 ($`m_3 = 4`$, sealing 100% of $`b_1 = 2`$, 100% of $`4 \mid b_3`$, plus Mod-27 3-adic elimination on Tier D).
+This repository packages a curated, self-contained set of **Lean 4 kernel proofs**, **zero-float exact C/Python verifiers**, and **analytic bounds** focused on the **base-10 (`n = 3`) conjecture**:
+
+- **Proportional prefixes ($`a_1/b_1 = a_2/b_2`$):** **Lean 4 kernel proofs** of `P1–P6` (all-base $`b \mid b_3, d \ge e`$; base-10 $`d = e`$, all even $`e \ge 2 \to \infty`$, 100% of Case A across all odd $`e \ge 3 \to \infty`$, Case B locks, and $`\Phi_5`$ infinite $`5`$-power towers), plus **unconditional global finiteness (`P7`)**, 13 certified infinite $`5`$-power towers (`P6`), $`\min(k_0, t_0) > 10^{30}`$ (`P8b`), and zero-float closure of all $`1 \le e \le 4{,}000`$ (`P9`).
+- **Branch A2 ($`m_3 = 4`$, all $`m_2 \ge 2 \to \infty`$):** **71.23 billion effective tuples** closed with zero survivors — sealing 100% of $`b_1 = 2`$, 100% of $`4 \mid b_3`$, and 100% of $`c_{2,\mathrm{odd}} = 1`$ — plus the Mod-27 3-adic elimination theorem (`A2-15`) on Tier D.
+- **One-digit prefixes ($`1 \le b_1, b_2 \le 9`$):** explicit effective exponential bound $`10^k < 10^9 \cdot (3.99987)^m`$ and zero-float closure of all 10 surviving mixed-sign singletons through $`e_3 \le 500`$.
+- **Why base 10 is unique:** exact verification of **215 coprime solutions across 31 integer bases**, showing base 10 is the unique unsolved base in $`2 \le \beta \le 16`$ and the sole base $`\le 49`$ subject to five simultaneous structural obstructions.
 
 ### Base $`2 \le \beta \le 20`$ Status at a Glance
 
@@ -30,21 +35,16 @@ Base **10** is the **unique unsolved base in $`2 \le \beta \le 16`$** (and one o
 
 ## Summary of Results and Verification Levels
 
-Results in this repository are grouped into three explicit verification tiers:
+Results are grouped into **6 core tracks** (base-10 (`n = 3`) first) with explicit verification tiers:
 
 | Result | Scope | Verification Tier | Source |
 |---|---|---|---|
-| Problem specification (`IsSolution`, `Conjecture`) | Base 10 | **Lean 4 kernel** | [Statement.lean](lean/ConcatConjecture/Statement.lean) |
-| Proportional prefix: $`b \mid b_3`$, $`(b_3/b) \mid (\beta^e+1)\beta^{m_3}`$, and $`d < e`$ impossible | **All bases $`\beta \ge 2`$** | **Lean 4 kernel** | [ProportionalPrefix.lean](lean/ConcatConjecture/ProportionalPrefix.lean) |
-| Symmetric A1 obstruction for $`4 \mid \beta`$ (incl. $`\beta = 4^r, r \ge 1`$) and DD lower-layer closure | General base $`\beta`$ | **Lean 4 kernel** | [GeneralBaseLaws.lean](lean/ConcatConjecture/GeneralBaseLaws.lean) |
-| 99 coprime multi-base solutions (Bases 8, 15, 16, 18, 23) | $`\beta \in \{8, 15, 16, 18, 23\}`$ | **Lean 4 kernel** | [MultiBaseSolutions.lean](lean/ConcatConjecture/MultiBaseSolutions.lean) |
-| Atlas of 215 coprime solutions across 28 (+3 chain) bases | $`\beta \in \{2..219\}`$ | **Exact `Fraction` verifier** | [verify_multibase_215.py](verify/verify_multibase_215.py), [multibase_215_solutions.json](data/multibase_215_solutions.json) |
-| Proportional prefix ($`a_1=a_2, b_1=b_2`$): even $`e \ge 2 \to \infty`$, **Case A 100% (`P5`)**, **13 infinite $`5`$-power towers (`P6`)**, **unconditional finiteness (`P7`)**, **$`\min(k_0, t_0) > 10^{30}`$ (`P8b`)**, and **all $`1 \le e \le 4{,}000`$ (`P9`)** | Base 10 | **Analytic proof + Exact integer verifier** (zero floats, stdlib only) | [PROPORTIONAL_PREFIX.md](docs/PROPORTIONAL_PREFIX.md), [verify_proportional_prefix_p5_p9.py](verify/verify_proportional_prefix_p5_p9.py) |
-| One-digit prefixes: all 10 mixed-sign singletons closed for $`6 \le e_3 \le 500`$ (all $`k \ge 1`$) | Base 10 | **Exact C + Python (zero floats)** | [verify_singletons10_m6_500.py](verify/verify_singletons10_m6_500.py), [singletons10_m6_500.txt](data/certificates/singletons10_m6_500.txt) |
-| Branch A2 ($`s_3=1, s_2=-1`$) at $`b_1 = 2, m_3 = 4`$, all $`m_2 \ge 2 \to \infty`$ (100% closed, 19.33B tuples) | Base 10 | **Exact C + Python (zero floats)** | [verify_a2_b1_2_m3_4.py](verify/verify_a2_b1_2_m3_4.py), [a2_b1_2_m3_4.txt](data/certificates/a2_b1_2_m3_4.txt) |
-| Branch A2 at $`b_1 = 1, m_3 = 4`$, Part 1 + Tiers A–C (`5,791/6,976` pairs = 83.0%, 51.90B tuples $`\implies`$ **100% of $`4 \mid b_3`$ & $`c_{2,\mathrm{odd}} = 1`$ across all $`m_3 = 4`$**), plus **Tier D Mod-27 3-adic theorem (`A2-15`) & barriers** | Base 10 | **Exact C + Python (zero floats)** | [verify_a2_b1_1_m3_4.py](verify/verify_a2_b1_1_m3_4.py), [A2_M3_4_TIERD.md](docs/A2_M3_4_TIERD.md), [a2_b1_1_m3_4_tierAC.txt](data/certificates/a2_b1_1_m3_4_tierAC.txt) |
-| Effective exponential bound $`10^k < 10^9 \cdot (3.99987)^m`$ ($`\delta = 1.3 \times 10^{-4}`$) for $`1 \le b_1, b_2 \le 9`$ | Base 10 | **Written analytic proof** (Bugeaud–Laurent 1996) | [EFFECTIVE_BOUND.md](docs/EFFECTIVE_BOUND.md) |
-| Conditional Vojta `(V)`, `abc`, & ATG benchmarks: Case B global floor $`\kappa > 0.8049`$; `Thm R3-C*` $`3.8746^m`$ ($`d=30, m \ge 53{,}801`$), global opt $`3.8650^m`$ ($`d=60`$), and `abc` asymptotic $`(2+\varepsilon)^m`$ (`Theorem E-PP` superseded by unconditional `P7`) | Base 10 | **Conditional** (external Dec 2026 preprints) | [CONDITIONAL_BOUNDS.md](docs/CONDITIONAL_BOUNDS.md), [verify_conditional_bounds.py](verify/verify_conditional_bounds.py) |
+| **Proportional prefixes ($`a_1/b_1 = a_2/b_2`$):** all-base $`b \mid b_3, d \ge e`$ (`P1–P2`); base-10 $`d = e`$ & all even $`e \ge 2`$ (`P3`), **Case A 100% (`P5`)**, **13 infinite $`5`$-power towers (`P6`)**, **unconditional finiteness (`P7`)**, **$`\min(k_0, t_0) > 10^{30}`$ (`P8b`)**, and **all $`1 \le e \le 4{,}000`$ (`P9`)** | Base 10 (`P1–P2`: all $`\beta \ge 2`$) | **Lean 4 kernel (`P1–P6`) + Analytic + Exact Python** (zero floats) | [ProportionalPrefix.lean](lean/ConcatConjecture/ProportionalPrefix.lean), [ProportionalPrefixP5P6.lean](lean/ConcatConjecture/ProportionalPrefixP5P6.lean), [PROPORTIONAL_PREFIX.md](docs/PROPORTIONAL_PREFIX.md), [verify_proportional_prefix_p5_p9.py](verify/verify_proportional_prefix_p5_p9.py) |
+| **Branch A2 ($`m_3 = 4`$, all $`m_2 \ge 2 \to \infty`$):** **100% of $`b_1 = 2`$** (19.33B tuples) + **83.0% of $`b_1 = 1`$** (`5,791/6,976` pairs, 51.90B tuples $`\implies`$ **100% of $`4 \mid b_3`$ & $`c_{2,\mathrm{odd}} = 1`$**), plus **Tier D Mod-27 theorem (`A2-15`) & barriers** | Base 10 | **Exact C + Python** (zero floats) | [verify_a2_b1_2_m3_4.py](verify/verify_a2_b1_2_m3_4.py), [verify_a2_b1_1_m3_4.py](verify/verify_a2_b1_1_m3_4.py), [A2_M3_4_TIERD.md](docs/A2_M3_4_TIERD.md) |
+| **One-digit prefixes ($`1 \le b_1, b_2 \le 9`$):** explicit effective bound **$`10^k < 10^9 \cdot (3.99987)^m`$** (Bugeaud–Laurent 1996) + all 10 surviving mixed-sign singletons closed for $`6 \le e_3 \le 500`$ | Base 10 | **Analytic + Exact C/Python** (zero floats) | [EFFECTIVE_BOUND.md](docs/EFFECTIVE_BOUND.md), [verify_singletons10_m6_500.py](verify/verify_singletons10_m6_500.py) |
+| **Base-10 foundations:** immutable `IsSolution` spec, A1/A2/DD trichotomy, `NormMod9`, universal 2/5-adic laws (`F1–F6`) | Base 10 | **Lean 4 kernel** | [Statement.lean](lean/ConcatConjecture/Statement.lean), [Foundations/](lean/ConcatConjecture/Foundations/) |
+| **General-base obstructions & 31-base atlas:** symmetric A1 ($`4 \mid \beta`$, $`\beta = 4^r`$) & DD ($`2 \mid \beta`$) obstructions + **215 verified coprime solutions** (base-10 uniqueness in $`2 \le \beta \le 16`$ & 5 obstructions) | All $`\beta \ge 2`$ | **Lean 4 kernel + Exact `Fraction`** | [GeneralBaseLaws.lean](lean/ConcatConjecture/GeneralBaseLaws.lean), [MULTIBASE_ATLAS.md](docs/MULTIBASE_ATLAS.md), [verify_multibase_215.py](verify/verify_multibase_215.py) |
+| **Conditional benchmarks** *(separate external-preprint tier)*: Vojta `(V)` / `abc` / ATG — Case B $`\kappa > 0.8049`$, `Thm R3-C*` $`3.8650^m`$ ($`d=60`$), `abc` $`(2+\varepsilon)^m`$ (`Theorem E-PP` superseded by `P7`) | Base 10 | **Conditional** (Dec 2026 preprints) | [CONDITIONAL_BOUNDS.md](docs/CONDITIONAL_BOUNDS.md), [verify_conditional_bounds.py](verify/verify_conditional_bounds.py) |
 
 ---
 
@@ -55,10 +55,10 @@ Results in this repository are grouped into three explicit verification tiers:
 ├── LICENSE
 ├── docs/
 │   ├── RESULTS.md                  # Consolidated results, barriers, and open frontier
-│   ├── MULTIBASE_ATLAS.md          # 31-base atlas and the five base-10 obstructions
-│   ├── PROPORTIONAL_PREFIX.md      # Self-contained proofs of Theorems P1–P9 + identity (PP)
+│   ├── PROPORTIONAL_PREFIX.md      # Self-contained proofs of Theorems P1–P9 + Lemma P0
 │   ├── A2_M3_4_TIERD.md            # Branch A2 m3=4 Tier D Mod-27 theorem & barriers
 │   ├── EFFECTIVE_BOUND.md          # Explicit effective bound via Bugeaud–Laurent (1996)
+│   ├── MULTIBASE_ATLAS.md          # 31-base atlas and the five base-10 obstructions
 │   └── CONDITIONAL_BOUNDS.md       # Conditional (V)/ATG benchmarks (separate from unconditional tier)
 ├── data/
 │   ├── multibase_215_solutions.json
@@ -67,29 +67,29 @@ Results in this repository are grouped into three explicit verification tiers:
 │       ├── a2_b1_2_m3_4.txt
 │       └── a2_b1_1_m3_4_tierAC.txt
 ├── verify/
-│   ├── run_all.py                  # Unified exact verification suite (zero floats, unconditional)
-│   ├── verify_multibase_215.py     # Exact Fraction check of all 215 multi-base solutions
-│   ├── verify_proportional_prefix.py
+│   ├── run_all.py                  # Unified exact verification suite (6/6, zero floats, unconditional)
 │   ├── verify_proportional_prefix_p5_p9.py # Theorems P5–P9 & A2-15 (zero floats, stdlib only)
 │   ├── verify_singletons10_m6_500.py
 │   ├── verify_a2_b1_2_m3_4.py
 │   ├── verify_a2_b1_1_m3_4.py
+│   ├── verify_multibase_215.py     # Exact Fraction check of all 215 multi-base solutions
 │   ├── verify_conditional_bounds.py # Standalone check for CONDITIONAL_BOUNDS.md (stdlib only)
 │   └── kernels/
 │       ├── build_kernels.py        # Cross-platform C shared-library builder (.so/.dll/.dylib)
 │       ├── qr_sieve_12p.c
 │       ├── cover_sieve_m34.c
 │       └── cover_sieve_b11_m34.c
-└── lean/                           # Standalone Lean 4.36.0 + Mathlib4 highlights
+└── lean/                           # Curated Lean 4.36.0 + Mathlib4 proofs (9 modules, 0 sorry)
     ├── lakefile.toml
     ├── lake-manifest.json
     ├── lean-toolchain
     ├── ConcatConjecture.lean
     └── ConcatConjecture/
-        ├── Statement.lean
-        ├── ProportionalPrefix.lean
-        ├── GeneralBaseLaws.lean
-        └── MultiBaseSolutions.lean
+        ├── Statement.lean          # Immutable base-10 specification
+        ├── Foundations/            # Minimal base-10 foundations (Basic, Valuations, Core, NormMod9, PadicLaws)
+        ├── ProportionalPrefix.lean # d=e impossibility, all-base P1–P2, base-10 P3 (all even e)
+        ├── ProportionalPrefixP5P6.lean # Lemma P0, P5 (Case A 100%), P6 (Case B locks & Φ₅ towers)
+        └── GeneralBaseLaws.lean    # General-base conic laws (4|β, β=4^r, DD lower layer)
 ```
 
 ---

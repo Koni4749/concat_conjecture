@@ -1,4 +1,9 @@
 import ConcatConjecture.Statement
+import ConcatConjecture.Foundations.Basic
+import ConcatConjecture.Foundations.Valuations
+import ConcatConjecture.Foundations.Core
+import ConcatConjecture.Foundations.NormMod9
+import ConcatConjecture.Foundations.PadicLaws
 import ConcatConjecture.ProportionalPrefix
+import ConcatConjecture.ProportionalPrefixP5P6
 import ConcatConjecture.GeneralBaseLaws
-import ConcatConjecture.MultiBaseSolutions

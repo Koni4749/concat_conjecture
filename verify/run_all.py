@@ -1,9 +1,9 @@
 """Unified exact verification runner for the repository.
 
 Default mode (~13s): builds all 3 C kernels, checks all 215 multi-base solutions in exact
-rational arithmetic, verifies proportional prefix 1 <= e <= 20 (+ Lucas witness for p_19)
-and Theorems P5-P9 / A2-15 (13 infinite 5-power towers, 1 <= e <= 4,000, min(k0,t0) > 10^30,
-Tier D Mod-27 3-adic theorem), and runs built-in self-tests for the 10-singleton,
+rational arithmetic, verifies proportional prefix Theorems P5-P9 (13 infinite 5-power towers,
+1 <= e <= 4,000 incl. Lucas witness for p_19, min(k0,t0) > 10^30) and Branch A2 m3=4 Tier D
+Mod-27 3-adic theorem (A2-15), and runs built-in self-tests for the 10-singleton,
 Branch A2 (b1=2, m3=4), and Branch A2 (b1=1, m3=4, incl. full Tier A 4,017/4,017 pairs) verifiers.
 
 Pass `--full-singletons` to run the full 6 <= e3 <= 500 sweep across all 10 singletons (~40s).
@@ -40,7 +40,6 @@ def main() -> int:
     steps = [
         ("build_kernels.py", [sys.executable, str(VERIFY_DIR / "kernels" / "build_kernels.py")]),
         ("verify_multibase_215.py", [sys.executable, str(VERIFY_DIR / "verify_multibase_215.py")]),
-        ("verify_proportional_prefix.py", [sys.executable, str(VERIFY_DIR / "verify_proportional_prefix.py")]),
         ("verify_proportional_prefix_p5_p9.py", [sys.executable, str(VERIFY_DIR / "verify_proportional_prefix_p5_p9.py")]),
         (
             "verify_singletons10_m6_500.py",
