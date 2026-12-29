@@ -99,4 +99,87 @@ Hence $`S^2 := U^2 - 2 t(t + 2) k^2 \in \mathbb{Z}_{>0}^2`$, independent of $`b`
 k_0 t_0 = E + 1, \qquad y^2 = R^2(10E + 1)^2 - 2(E + 1)^2 - 4\frac{u}{M}(E + 1)k_0,
 ```
 
-with $`a_3 / a = ((t + 1)S + U) / (t(t + 2))`$ (the opposite sign yields $`U - (t+1)S < 0`$ since $`S = (1 - o(1))U`$ and $`t \ge 1`$). Verified identically in [verify_conditional_bounds.py](../verify/verify_conditional_bounds.py). $`\blacksquare`$
+with $`a_3 / a = ((t + 1)S + U) / (t(t + 2))`$ (the opposite sign yields $`U - (t+1)S < 0`$ since $`2(t+1)^2 k^2 < U^2`$). Verified identically in [verify_proportional_prefix_p5_p9.py](../verify/verify_proportional_prefix_p5_p9.py) and [verify_conditional_bounds.py](../verify/verify_conditional_bounds.py). $`\blacksquare`$
+
+---
+
+## Extension: Theorems P5–P9 (Zero-Float Verifier: `verify_proportional_prefix_p5_p9.py`)
+
+In what follows, write $`E := 10^e`$, $`M := 10^{m_3}`$, $`R := 10^{s_3}`$, $`k = 2^{v_2} 5^{v_5} k_0`$ ($`\gcd(k_0, 10) = 1`$), $`t_0 := (E + 1) / k_0`$ ($`k_0 t_0 = E + 1`$), $`N := m_3 - v_5`$, $`t = 2^{m_3 - v_2} 5^N t_0`$, and let $`g := \gcd(a, a_3) = \gcd(H, a_3)`$, $`\tilde{a} := a/g`$, $`\tilde{a}_3 := a_3/g`$, $`\tilde{H} := H/g`$. From Lemma P0, $`\tilde{H}, \tilde{a}_3`$ are odd, $`\gcd(\tilde{H}, \tilde{a}_3) = 1`$, $`\gcd(\tilde{H}+\tilde{a}_3, \tilde{H}-\tilde{a}_3) = 2`$, $`(\tilde{H}+\tilde{a}_3)(\tilde{H}-\tilde{a}_3) = 2 k^2 \tilde{a}^2`$, and reducing **`(PP)`** modulo $`9`$ directly yields $`S^2 \equiv k + 5 \pmod 9`$, so $`k \bmod 9 \in \{2, 4, 5, 8\}`$ (in particular $`3 \nmid k`$).
+
+The $`2`$-adic dichotomy of Theorem P3(3) splits all odd-$`e \ge 3`$ solutions into:
+- **Case A:** $`0 \le v_2 \le \lfloor m_3 / 3 \rfloor`$ (forces $`2 \mid (m_3 + v_2)`$);
+- **Case B:** $`v_2 = m_3 - 1`$ (forces $`v_2(t + 2) \ge m_3 + s_3`$).
+
+---
+
+### Theorem P5 (100% Zero-Computation Closure of Case A, All Odd $`e \ge 3 \to \infty`$)
+
+**Statement.** No coprime base-10 proportional-prefix solution with any odd $`e \ge 3`$ lies in Case A ($`0 \le v_2(k) \le \lfloor m_3/3 \rfloor`$). Consequently, **every remaining proportional-prefix solution lies in Case B ($`v_2(k) = m_3 - 1`$)**.
+
+**Proof.**
+1. **Universal Jacobi lock:** Since $`e`$ is odd and $`10^e \equiv -1 \pmod{k_0}`$, we have $`-10 \equiv (10^{(e+1)/2})^2 \pmod p`$ for every prime $`p \mid k_0`$, so $`(-10/k_0) = +1`$. Since $`k_0 \equiv \mathrm{odd}(k) \equiv 3 \pmod 4`$ and $`5 \equiv 1 \pmod 4`$, quadratic reciprocity gives $`(2/k_0)(k_0/5) = -1`$.
+2. **Universal $`5`$-adic lock on `(PP)`:** Write $`S^2 = T_1 - T_2`$ with $`T_1 := M^2(R^2(10E+1)^2 - 2(E+1)^2)`$ and $`T_2 := 4k(E+1)M`$. Since $`v_5(T_1) = 2 m_3 > m_3 + v_5 = v_5(T_2)`$ (as $`v_5 \le \lfloor m_3/3 \rfloor`$, $`m_3 \ge 6`$), we obtain $`v_5(S^2) = m_3 + v_5`$ (forcing $`2 \mid (m_3 + v_5)`$, i.e., **$`N`$ is even**) and $`S^2/5^{m_3+v_5} \equiv -4 \cdot 2^{m_3+v_2} k_0 (E+1) \equiv 2^{m_3+v_2} k_0 \pmod 5`$, whence $`(k_0/5) = (-1)^{m_3 + v_2}`$.
+3. **Case A contradiction:** In Case A, $`2 \mid (m_3 + v_2)`$, so $`(k_0/5) = +1`$. Meanwhile $`v_2(T_1) - v_2(T_2) = m_3 - v_2 - 2 + \mathbf{1}_{s_3 \ge 1} \ge 3`$ everywhere except $`(e, m_3, v_2, s_3) = (3, 6, 2, 0)`$, where $`100 < k < \frac{250}{247}\cdot 100 < 102`$ forces odd $`k = 101`$, contradicting $`v_2 = 2`$. Hence $`S^2/2^{m_3+v_2+2} \equiv -5^{m_3+v_5}(E+1)k_0 \equiv -k_0 \pmod 8`$, forcing $`k_0 \equiv 7 \pmod 8`$ and $`(2/k_0) = +1`$. This contradicts $`(2/k_0)(k_0/5) = -1`$. $`\blacksquare`$
+
+---
+
+### Theorem P6 (Case B Exact Locks, Square-Splitting, 13 Certified Infinite 5-Power Towers & Odd $`1 \le m \le 99`$ Classification)
+
+**Part I — Exact Structural Locks.** Every remaining base-10 proportional-prefix solution lies in Case B ($`e \ge 3`$ odd, $`v_2(k) = m_3 - 1`$, $`N = m_3 - v_5`$ even, $`t = 2 \cdot 5^N t_0`$) and satisfies:
+1. **Mod-40 lock:** $`(k_0/5) = -1`$, $`k_0 \equiv t_0 \equiv 7 \pmod 8`$, and $`\{k_0 \bmod 40,\; t_0 \bmod 40\} = \{7, 23\}`$ (so $`k_0, t_0 \ge 7`$).
+2. **Exact $`5`$- and $`2`$-adic valuations of $`\tilde{a}`$:** $`v_5(\tilde{a}) = (m_3 - 3 v_5)/2`$ and $`v_2(\tilde{a}) = v_2(a)`$. In particular, $`5 \nmid b`$ whenever $`3 v_5 < m_3`$ (including all $`v_5 = 0`$, where $`5^{m_3/2} \mid a`$).
+3. **Archimedean window:** $`5^{N-1} < E k_0 < C_e \cdot 5^{N-1}`$ ($`C_3 = 250/247`$, $`C_e = 5000/4949`$ for $`e \ge 5`$).
+4. **Exact $`2`$-adic locks:** Putting $`M_2 := m_3 + s_3 - 1 + v_2(a)`$ and $`q_B := (5^N t_0 + 1)/2^{M_2}`$, we have $`v_2(5^N t_0 + 1) = M_2 \ge m_3 - 1 \ge N - 1`$ ($`q_B`$ odd) and **$`v_2(5^N + k_0) = e`$ exact** (since $`t_0(5^N + k_0) = (5^N t_0 + 1) + 10^e`$ and $`M_2 \ge e + 2 > e`$).
+5. **Exact square-splitting:** Writing $`\tilde{H} + \tilde{a}_3 = 4 Y^2`$, $`\tilde{H} - \tilde{a}_3 = 2 X^2`$ ($`\gcd(X, 2Y) = 1`$), $`X = 5^{N/2} k_X' a_X'`$, $`Y = 2^{m_3 - 2 + v_2(a)} k_Y' a_Y'`$ ($`k_0 = k_X' k_Y'`$, $`\tilde{a}' = a_X' a_Y'`$), we have $`a_X' \mid t_0`$, $`a_Y' \mid q_B`$, $`W_+ := t_0 (k_Y')^2 a_Y' / a_X'`$, $`W_- := q_B (k_X')^2 a_X' / a_Y'`$, $`W_+ W_- = t_0 q_B k_0^2`$,
+
+```math
+5^{N/2 + s_3}(10E + 1) = 2^{m_3 - s_3 - 2 + v_2(a)} W_+ + W_-, \qquad q_B \tilde{a}' \equiv 5^{N/2 + s_3} \pmod 8.
+```
+
+**Part II — 13 Deterministically Certified Infinite $`5`$-Power Towers.** If $`m \ge 1`$ is odd and every prime factor $`p \mid (10^m + 1)`$ satisfies $`p \equiv 1, 4 \pmod 5`$, then by induction every prime $`p \mid (10^{m \cdot 5^r} + 1)`$ satisfies $`(p/5) = +1`$ (since any prime dividing $`y^4 - y^3 + y^2 - y + 1`$ satisfies $`\mathrm{ord}_p(-y) = 5 \mid (p - 1)`$), contradicting $`(k_0/5) = -1`$ for **all $`e = m \cdot 5^r`$ ($`r \ge 0`$)**. Using deterministic recursive Lucas and Brillhart–Lehmer–Selfridge (1975, Theorem 5, $`B_1 = 1`$) certificate trees verified down to trial division in [verify_proportional_prefix_p5_p9.py](../verify/verify_proportional_prefix_p5_p9.py) (zero floats, stdlib only), all 13 primitive odd exponents below are sealed unconditionally:
+
+```math
+m \in \{1,\; 7,\; 13,\; 19,\; 29,\; 31,\; 43,\; 53,\; 61,\; 67,\; 71,\; 293,\; 641\}.
+```
+
+Notable certified large primes: 292-digit $`p_{292} = (10^{293}+1)/11`$ (BLS75 Thm 5, $`a = 3`$, 141-digit $`F_1`$) and 640-digit $`p_{640} = (10^{641}+1)/11`$ (BLS75 Thm 5, $`a = 3`$, $`s = 0`$, 320-digit $`F_1 = 10(10^{320}-1)/11`$).
+
+**Part III — 100% Classification of All 50 Odd $`1 \le m \le 99`$.** Every odd $`m \in [1, 99]`$ is classified with zero gaps: **10** multiples of $`5`$, **11** primitive certified tower bases ($`\{1, 7, 13, 19, 29, 31, 43, 53, 61, 67, 71\}`$), and **29** primitive disproved bases each carrying a certified prime $`p \mid (10^m + 1)`$ with $`p \equiv 2, 3 \pmod 5`$ (including $`m = 59`$: $`p_{22} = 1090805842068098677837 \equiv 2`$; $`m = 97`$: $`p_{24} = 102527361354613106010527 \equiv 2`$, $`p_{33} = 323338434891034089173475790125293 \equiv 3`$).
+
+---
+
+### Theorem P7 (Unconditional Global Finiteness — Supersedes Conditional `Theorem E-PP`)
+
+**Statement.** There are at most **finitely many** coprime base-10 proportional-prefix solutions across all digit lengths $`d, e, n_3, m_3 \ge 1`$. *(100% unconditional via Ridout 1958 and Schlickewei 1977; supersedes the conditional Vojta-based `Theorem E-PP` in [CONDITIONAL_BOUNDS.md](CONDITIONAL_BOUNDS.md).)*
+
+**Proof.** Set $`S := \{\infty, 2, 5\}`$ and $`\lambda := \frac{\log 2}{\log 5} \approx 0.43068`$. By Theorem P5 and P6, every solution lies in Case B with $`5^{N-1} \asymp 10^e k_0`$ and $`v_2(5^N t_0 + 1) = M_2 \ge N - 1`$. Since fixing $`e`$ admits only finitely many solutions, it suffices to bound $`e`$ in both complementary branches:
+- **Branch 1 ($`t_0 \le k_0`$, $`n = 2`$ — Ridout 1958 / Schlickewei 1977):** For primitive $`\mathbf{x}_A = (5^N t_0, 1) \in \mathbb{Z}^2`$ ($`H(\mathbf{x}_A) \asymp 10^{2e}`$), taking unimodular forms $`(x_1, x_2)`$ at $`\infty, 5`$ and $`(x_1 + x_2, x_2)`$ at $`v = 2`$ gives product $`\le 2 t_0 \cdot 2^{-N} \ll 10^{(0.5 - 1.5\lambda)e} \approx 10^{-0.1460 e} \ll H(\mathbf{x}_A)^{-0.073}`$. Thus solutions lie in finitely many lines $`c_1(5^N t_0) + c_2 = 0`$, bounding $`e`$.
+- **Branch 2 ($`k_0 < t_0`$, $`n = 3`$ — Schlickewei 1977):** For primitive $`\mathbf{x}_B = (10^e 5^N, 5^N, k_0) \in \mathbb{Z}^3`$ ($`H(\mathbf{x}_B) \ll 10^{2.5 e}`$), note $`x_1 + x_2 + x_3 = k_0(5^N t_0 + 1)`$ has $`v_2 \ge N - 1`$. Taking $`(x_1, x_2, x_3)`$ at $`\infty, 5`$ and $`(x_1+x_2+x_3, x_1, x_3)`$ ($`\det = -1`$) at $`v = 2`$ gives product $`\le 2 k_0 \cdot 2^{-N} \ll 10^{(\kappa - (1+\kappa)\lambda)e} \le 10^{-0.1460 e} \ll H(\mathbf{x}_B)^{-0.058}`$ (writing $`k_0 = 10^{\kappa e}`$, $`\kappa \le 0.5 + O(e^{-1}) < \frac{\lambda}{1-\lambda} \approx 0.7565`$). Thus solutions lie in finitely many planes $`c_1(10^e 5^N) + c_2(5^N) + c_3 k_0 = 0`$: if $`c_1 \neq 0`$, Archimedean dominance bounds $`e`$; if $`c_1 = 0, c_2 \neq 0`$, $`5^N \mid c_3`$ bounds $`N`$ and $`e`$; $`c_1 = c_2 = 0`$ is impossible. $`\blacksquare`$
+
+---
+
+### Theorems P8 & P8b (Effective Exponential Lower Bounds & Unconditional $`\min(k_0, t_0) > 10^{30}`$)
+
+In Case B, $`\alpha_1 := 5 \in 1 + 4\mathbb{Z}_2`$, $`\alpha_1' := 25 \in 1 + 8\mathbb{Z}_2`$, and $`\alpha_2 \in \{-k_0, -t_0^{-1}\} \subset 1 + 8\mathbb{Z}_2`$ (multiplicatively independent from $`5`$, $`g = 1`$) satisfy $`v_2(25^{N/2} - (-t_0^{-1})) = M_2 \ge m_3 - 1 \ge N - 1`$ and $`v_2(25^{N/2} - (-k_0)) = e`$.
+
+- **Theorem P8 (Bugeaud 2002, *Compositio Math.* 132, Theorem 2, $`m = 8, \mu = 4, c_2(4) = 53.6`$):** Every base-10 proportional-prefix solution satisfies (without computation) $`\log t_0 > 4.88 \times 10^{-4}(m_3 - 1) > 6.98 \times 10^{-4} e`$ and $`\log k_0 > 4.40 \times 10^{-4} e`$. Combined with Theorem P9 ($`e \ge 4{,}001`$) and Theorem P8b ($`\min(k_0, t_0) > 10^{30}`$), these sharpen to
+
+```math
+\log t_0 > 5.21 \times 10^{-4}(m_3 - 1) > 7.45 \times 10^{-4} e, \qquad \log k_0 > 4.70 \times 10^{-4} e \qquad (\forall\, e \ge 3).
+```
+
+- **Theorem P8b (Unconditional $`\min(k_0, t_0) > 10^{30}`$ via Bugeaud–Laurent 1996 + 128-bit Sweep):** Combining Theorem P9 ($`e \ge 4{,}001 > 128 \implies N \ge 5{,}728`$) with **both** Bugeaud–Laurent (1996) Théorème 4 ($`c = 18`$) and Corollaire 1 ($`c = 24`$) confines any solution with $`k_0 \le 10^{30}`$ to $`N \le 4{,}002{,}566`$ and any with $`t_0 \le 10^{30}`$ to $`N \le 2{,}578{,}449`$. An exact 128-bit zero-float sweep over all even $`N \in [4{,}294,\; 4{,}003{,}000]`$ in [verify_proportional_prefix_p5_p9.py](../verify/verify_proportional_prefix_p5_p9.py) returns **0 hits**, proving **$`\min(k_0, t_0) > 10^{30}`$ unconditionally for all $`e \ge 3 \to \infty`$**. (All cutoffs and derivative-monotonicity inequalities are checked in exact `Fraction` arithmetic.)
+
+---
+
+### Theorem P9 (3-Way Zero-Float Closure of All $`1 \le e \le 4{,}000`$)
+
+**Statement.** No coprime base-10 proportional-prefix solution has $`\mathrm{numDigits}(b) \le 4{,}000`$ ($`b_1 = b_2 < 10^{4000}`$). Every remaining solution therefore lies in **Case B with odd $`e \ge 4{,}001`$, even $`N \ge 5{,}728`$, and $`\min(k_0, t_0) > 10^{30}`$**.
+
+**Verification (`verify_proportional_prefix_p5_p9.py`, zero floats, stdlib only, `~0.8s` for Suite 3):** Every Case B pair $`(k_0, t_0)`$ with $`3 \le e \le 3{,}999`$ falls into one of three disjoint/covering integer sweeps:
+1. **Part A ($`t_0 \le k_0 \implies t_0 < 2^{N-1}`$):** Downward $`\times 25`$ sweep of $`(-5^{-N}) \bmod 2^{N-1}`$ over even $`N \in [4, 11{,}444]`$ (`0` survivors).
+2. **Part B ($`k_0 < t_0 \land k_0 < 2^e`$):** Upward $`\times 25`$ sweep of $`V = (-5^N) \bmod 2^{4001}`$ over even $`N \in [4, 7{,}446]`$, exploiting exact bit-$`e`$ equality $`v_2(5^N + k_0) = e`$ and proven bit-length window $`k_0.\mathrm{bit\_length}() \in \{\mathrm{bl}, \mathrm{bl} + 1\}`$ (`0` survivors).
+3. **Part C ($`2^e \le k_0 \le \lfloor \sqrt{10^e+1}\rfloor < 2^{N-1}`$):** Narrow-band upward $`\times 25`$ sweep of $`(-5^N(10^e+1)) \bmod 2^{N-1}`$ across all 1,999 odd $`e \in [3, 3{,}999]`$ (`0` survivors).
+
+Validated with 6 planted synthetic-$`N`$ self-tests covering small and high-$`e`$ / 60-bit-slice paths across Parts A, B, and C, plus naive brute-force divisor enumeration on odd $`3 \le e \le 35`$. $`\blacksquare`$

@@ -11,7 +11,7 @@
 | Target | Method / Assumption | Tier | Key Result |
 |---|---|---|---|
 | Proportional prefix ($`a_1=a_2, b_1=b_2`$), odd $`e \ge 21`$ | Exact $`b`$-elimination discriminant identity **`(PP)`** | **Unconditional** | $`S^2 = M^2\big(R^2(10E+1)^2 - 2(E+1)^2\big) - 4k(E+1)M`$, $`a_3/a = ((t+1)S+U)/(t(t+2))`$ |
-| Proportional prefix, odd $`e \ge 21`$ | Qualitative Vojta **`(V)`** on a general $`\{2,5\}`$-torus | Conditional (Dec 11) | **Theorem E-PP:** At most finitely many coprime base-10 solutions |
+| Proportional prefix, odd $`e \ge 21`$ | Qualitative Vojta **`(V)`** on a general $`\{2,5\}`$-torus | Conditional (Dec 11) — **superseded** | **Theorem E-PP** (finiteness; **now unconditionally superseded by Theorem P7** in [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md)) |
 | Proportional prefix, $`S^2`$ 3-term `abc` | Exact $`\{2,5\}`$-gcd reduction | Conditional (Dec 11) | Global failure: Case A $`q_{\mathrm{abc}} \le 10/13 \approx 0.7692`$, Case B $`q_{\mathrm{abc}} \le 0.9576`$ |
 | Proportional prefix, Case B aux `abc` | $`5^{m_3-v_5}t_0 + 1 = 2^{m_3+s_3-1}q_B`$ | Conditional (Dec 11) | Works only for $`\kappa > 0.12361\text{–}0.39794`$ (tower-4/6 constants; Case A untouched) |
 | Proportional prefix, Case B Kummer ATG | Cyclotomic $`d`$-th roots ($`x^d = -5^{m_3-v_5}t_0`$) | Conditional (Dec 14) | As $`\kappa \to 1`$: $`d=6`$ gives $`e \le 70\text{–}80`$ ($`43\text{–}48`$ with $`p=5`$ $`[0:1]`$); **global variational floor** $`\kappa > 0.8049`$ (best) / $`0.9154`$ (worst); Case A unreachable |
@@ -41,11 +41,13 @@ Its reduced discriminant divided by $`a^2`$ is **$`S^2 := U^2 - 2 t(t + 2) k^2 \
 k_0 t_0 = E + 1, \qquad y^2 = R^2(10E + 1)^2 - 2(E + 1)^2 - 4\frac{u}{M}(E + 1)k_0.
 ```
 
-This identity is **100% unconditional** and verified in [verify_conditional_bounds.py](../verify/verify_conditional_bounds.py).
+This identity is **100% unconditional**, verified in [verify_proportional_prefix_p5_p9.py](../verify/verify_proportional_prefix_p5_p9.py) and [verify_conditional_bounds.py](../verify/verify_conditional_bounds.py), and serves as the starting point for the unconditional **Theorems P5–P9** in [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md).
 
 ---
 
-## 2. Conditional Finiteness for Odd $`e \ge 21`$ (`Theorem E-PP`)
+## 2. Conditional Finiteness for Odd $`e \ge 21`$ (`Theorem E-PP` — Superseded Unconditionally by Theorem P7)
+
+> **Update (2026-12-28):** The qualitative finiteness conclusion of Theorem E-PP below is **now proved 100% unconditionally** via Ridout (1958) and Schlickewei (1977) as **Theorem P7** in [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md). This section is retained for reference only.
 
 **Theorem E-PP (Conditional on qualitative Vojta `(V)`).** Assuming the qualitative rational-point form **`(V)`** of Vojta's conjecture (OpenAI, Dec 11, 2026, Theorem A), base-10 proportional-prefix equations have at most finitely many coprime solutions with odd $`e \ge 21`$.
 

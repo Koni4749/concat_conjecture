@@ -58,7 +58,7 @@ Since $`e_2 > 1 + v_2(h) > 1 + v_2(F) = 1 + v_2(U)`$, the unique minimum 2-adic 
 v_2(\Lambda) = v_2(5^{e_5} - \alpha_2) = v_2(h) - v_2(F) = m + \Delta_2 \ge m - 9,
 ```
 
-where $`\alpha_1 := 5`$, $`\alpha_2 := -\sigma_5 A_{\mathrm{num}} / u_{\mathrm{odd}} \in \mathbb{Q}^\times`$, $`b_1 := e_5 \in [2m - 7, 2m + 3]`$, and $`b_2 := 1`$. Over $`K_v = \mathbb{Q}_2`$ ($`D = e = f = 1`$), both $`\alpha_1, \alpha_2 \in 1 + 2\mathbb{Z}_2`$, so the Bugeaud–Laurent parameter $`g`$ equals $`1`$.
+where $`\alpha_1 := 5`$, $`\alpha_2 := -\sigma_5 A_{\mathrm{num}} / u_{\mathrm{odd}} \in \mathbb{Q}^\times`$, $`b_1 := e_5 \in [2m - 7, 2m + 3]`$, and $`b_2 := 1`$. Over $`K_v = \mathbb{Q}_2`$ ($`D = e = f = 1`$), both $`\alpha_1, \alpha_2 \in 1 + 4\mathbb{Z}_2`$ (since $`5 \equiv 1 \pmod 4`$ and $`\alpha_2 \equiv 5^{e_5} \equiv 1 \pmod 4`$), so the Bugeaud–Laurent parameter $`g`$ equals $`1`$.
 
 ### Step 2: Multiplicative independence
 Suppose $`\alpha_1`$ and $`\alpha_2`$ are multiplicatively dependent, so $`\alpha_2 = \pm 5^q`$ for some $`q \in \mathbb{Z}`$. Since $`v_2(5^{e_5} - \alpha_2) \ge m - 9 \ge 2`$, we have $`\alpha_2 \equiv 5^{e_5} \equiv 1 \pmod 4`$, forcing $`\alpha_2 = 5^q`$. From $`5^q = A_{\mathrm{num}} / u_{\mathrm{odd}} < 5^8`$ and $`5^{-q} \le u_{\mathrm{odd}} < 4^m < 5^m`$, we obtain $`-m < q \le 7`$, hence $`0 < 2m - 14 \le e_5 - q \le 3m + 2`$. By Lifting the Exponent at $`p = 2`$,
