@@ -1,6 +1,8 @@
 # Conditional Bounds, Analytic Benchmarks, and Scope Audit (2026-12 Preprints)
 
-> **Strict Separation Notice.** Results in Sections 2–5 are **conditional** on external December 2026 preprints (OpenAI 2026-12-11 and 2026-12-14) and are kept strictly separate from the unconditional Lean 4 proofs and zero-float certificates in [RESULTS.md](RESULTS.md), [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md), and [EFFECTIVE_BOUND.md](EFFECTIVE_BOUND.md). Section 1 states an **unconditional** elementary algebraic identity extracted during this analysis.
+> **Strict Separation Notice.** Results in this document are **conditional** on external December 2026 preprints (OpenAI 2026-12-11 and 2026-12-14) and are kept strictly separate from the unconditional Lean 4 proofs and zero-float certificates in [RESULTS.md](RESULTS.md), [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md), and [EFFECTIVE_BOUND.md](EFFECTIVE_BOUND.md).
+>
+> **Unconditional Proportional-Prefix Baseline.** The exact $`b`$-elimination identity **`(PP)`** (`Lemma P0`), 100% closure of Case A (`Theorem P5`), unconditional qualitative finiteness (`Theorem P7`, superseding our earlier conditional Vojta proof), and zero-float closure of all $`1 \le e \le 4{,}000`$ (`Theorem P9`) are proved unconditionally in [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md). Consequently, Section 1 below focuses on the remaining **Case B ($`v_2(k) = m_3 - 1`$, odd $`e \ge 4{,}001`$)** frontier.
 >
 > **Verifier:** [verify_conditional_bounds.py](../verify/verify_conditional_bounds.py) (Python 3.10+ standard library only; separate from the zero-float unconditional suite `verify/run_all.py`).
 >
@@ -12,71 +14,27 @@
 
 | Target | Method / Assumption | Tier | Key Result |
 |---|---|---|---|
-| Proportional prefix ($`a_1=a_2, b_1=b_2`$), odd $`e \ge 21`$ | Exact $`b`$-elimination discriminant identity **`(PP)`** | **Unconditional** | $`S^2 = M^2\big(R^2(10E+1)^2 - 2(E+1)^2\big) - 4k(E+1)M`$, $`a_3/a = ((t+1)S+U)/(t(t+2))`$ |
-| Proportional prefix, odd $`e \ge 21`$ | Qualitative Vojta **`(V)`** on a general $`\{2,5\}`$-torus | Conditional (Dec 11) — **superseded** | **Theorem E-PP** (finiteness; **now unconditionally superseded by Theorem P7** in [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md)) |
-| Proportional prefix, $`S^2`$ 3-term `abc` | Exact $`\{2,5\}`$-gcd reduction | Conditional (Dec 11) | Global failure: Case A $`q_{\mathrm{abc}} \le 10/13 \approx 0.7692`$, Case B $`q_{\mathrm{abc}} \le 0.9576`$ |
-| Proportional prefix, Case B aux `abc` | $`5^{m_3-v_5}t_0 + 1 = 2^{m_3+s_3-1}q_B`$ | Conditional (Dec 11) | Works only for $`\kappa > 0.12361\text{–}0.39794`$ (tower-4/6 constants; Case A untouched) |
-| Proportional prefix, Case B Kummer ATG | Cyclotomic $`d`$-th roots ($`x^d = -5^{m_3-v_5}t_0`$) | Conditional (Dec 14) | As $`\kappa \to 1`$: $`d=6`$ gives $`e \le 70\text{–}80`$ ($`43\text{–}48`$ with $`p=5`$ $`[0:1]`$); **global variational floor** $`\kappa > 0.8049`$ (best) / $`0.9154`$ (worst); Case A unreachable |
+| Proportional prefix Case B, $`S^2`$ 3-term `abc` | Exact $`\{2,5\}`$-gcd reduction | Conditional (Dec 11) | Global failure: $`q_{\mathrm{abc}} \le 0.9576 < 1`$ (Case A $`\le 10/13`$, now closed unconditionally by `P5`) |
+| Proportional prefix Case B, aux `abc` | $`5^{m_3-v_5}t_0 + 1 = 2^{m_3+s_3-1}q_B`$ | Conditional (Dec 11) | Works only for $`\kappa > 0.12361\text{–}0.39794`$ (tower-4/6 constants) |
+| Proportional prefix Case B, Kummer ATG | Cyclotomic $`d`$-th roots ($`x^d = -5^{m_3-v_5}t_0`$) | Conditional (Dec 14) | As $`\kappa \to 1`$: $`d=6`$ gives $`e \le 70\text{–}80`$ ($`43\text{–}48`$ with $`p=5`$ $`[0:1]`$); **global variational floor** $`\kappa > 0.8049`$ (best) / $`0.9154`$ (worst) |
 | One-digit prefixes (`Thm R3-C*`) | $`d = 30`$ Kummer ATG ($`x^{30} = -\sigma_5 5^{e_5}u_{\mathrm{odd}}/A_{\mathrm{num}}`$) | Conditional (Dec 14) | Explicit cutoff $`m \ge 53{,}801`$; $`3.9416^m`$ ($`10^5`$), $`3.8912^m`$ ($`4\cdot 10^5`$), asymptotic **$`3.8746^m`$** (**965×** larger $`\delta`$ than $`3.99987^m`$) |
 | One-digit prefixes (`Thm R3-C*`) | Global variational optimum over all $`(d, N, a_i)`$ | Conditional (Dec 14) | Achieved at $`d = 60, N = 17`$: asymptotic **$`3.8650^m`$** (**1,038×** $`\delta`$, trims only **2.48%** of the $`k`$-strip; $`O(1)`$ additive constant not computed) |
 | Dec 11 effective Vojta on 4D $`\overline{X}_{\mathrm{pp}}`$ | Single-target simulation primes (Thm 3.1(iii)) | Conditional (Dec 11) | Unusable for computation: $`\xi \ge 160 \implies H \ge 10^{27730.52}`$, plus no explicit $`Z_{\mathrm{exc}}`$ bound |
 
 ---
 
-## 1. Unconditional $`b`$-Elimination Identity `(PP)`
+## 1. Effective Bounds and Variational Limits on Proportional Prefix (Case B)
 
-From [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md) (Theorems P1–P4), every surviving base-10 proportional-prefix solution ($`a_1 = a_2 = a`$, $`b_1 = b_2 = b`$) satisfies:
-- $`d = e + 1`$, $`e \ge 21`$ odd, $`0 \le s_3 < e/2`$, $`b \mid b_3`$, $`k = b_3 / b \mid (10^e + 1)10^{m_3}`$, $`t = (10^e + 1)10^{m_3} / k`$, $`\mathrm{odd}(k) \equiv 3 \pmod 4`$;
-- $`e + 3 \le m_3 \le (43e + 17)/10`$, $`v_5(k) \le \lfloor m_3/3 \rfloor`$, $`10^{m_3 - 1 - e} < k < \frac{5000}{4949} 10^{m_3 - 1 - e}`$;
-- **Case A:** $`v_2(k) \le \lfloor m_3/3 \rfloor`$ (which forces $`m_3 \le 3e + 1`$);
-- **Case B:** $`v_2(k) = m_3 - 1`$ (which forces $`v_2(t + 2) \ge m_3 + s_3`$).
-
-Put $`U := (10^{e+1} + 1)10^{m_3 + s_3}`$, so $`(t + 1)H - U a = a_3`$. Substituting into $`H^2 - a_3^2 = 2 k^2 a^2`$ gives a quadratic in $`H`$:
-
-```math
-t(t + 2) H^2 - 2(t + 1) U a H + (U^2 + 2 k^2) a^2 = 0.
-```
-
-Its reduced discriminant divided by $`a^2`$ is **$`S^2 := U^2 - 2 t(t + 2) k^2 \in \mathbb{Z}_{>0}^2`$**, completely eliminating $`b`$. The positive sign $`H = ((t+1)U + S)a / (t(t+2))`$ is forced (giving $`a_3 / a = ((t+1)S + U)/(t(t+2)) > 0`$). Setting $`E := 10^e`$, $`M := 10^{m_3}`$, $`R := 10^{s_3}`$, $`u := 2^{v_2(k)} 5^{v_5(k)}`$, $`k = u k_0`$, $`k_0 t_0 = E + 1`$ ($`\gcd(k_0 t_0, 10) = 1`$), and $`y := S / M \in \mathbb{Z}[1/10]`$ yields the system **(PP)**:
-
-```math
-k_0 t_0 = E + 1, \qquad y^2 = R^2(10E + 1)^2 - 2(E + 1)^2 - 4\frac{u}{M}(E + 1)k_0.
-```
-
-This identity is **100% unconditional**, verified in [verify_proportional_prefix_p5_p9.py](../verify/verify_proportional_prefix_p5_p9.py) and [verify_conditional_bounds.py](../verify/verify_conditional_bounds.py), and serves as the starting point for the unconditional **Theorems P5–P9** in [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md).
-
----
-
-## 2. Conditional Finiteness for Odd $`e \ge 21`$ (`Theorem E-PP` — Superseded Unconditionally by Theorem P7)
-
-> **Update (2026-12-28):** The qualitative finiteness conclusion of Theorem E-PP below is **now proved 100% unconditionally** via Ridout (1958) and Schlickewei (1977) as **Theorem P7** in [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md). This section is retained for reference only.
-
-**Theorem E-PP (Conditional on qualitative Vojta `(V)`).** Assuming the qualitative rational-point form **`(V)`** of Vojta's conjecture (OpenAI, Dec 11, 2026, Theorem A), base-10 proportional-prefix equations have at most finitely many coprime solutions with odd $`e \ge 21`$.
-
-**Proof outline.** Suppose infinitely many solutions exist with $`e \to \infty`$.
-1. **General $`\{2, 5\}`$-torus and small field.** Fix a nonprincipal ultrafilter along the sequence and let $`F = \{x : h(x) = o(e)\}`$ be the ordered field of small rational sequences. All quantities $`E, M, R, u, k_0, t_0, y`$ have logarithmic height $`O(e)`$ and are $`S`$-integral for $`S = \{\infty, 2, 5\}`$. Let $`\mathbb{T}`$ be the multiplicative $`\{2, 5\}`$-torus generated by $`E, M, R, u`$ (note that in Case B, $`u / M = 2^{-1} 5^{v_5 - m_3}`$ is not a power of $`10`$, so $`\mathbb{T}`$ is a general $`\{2, 5\}`$-torus rather than a purely decimal torus).
-2. **Smooth resolution.** Let $`Z \subset \mathbb{T} \times \mathbb{A}^3_{(k_0, t_0, y)}`$ be the Zariski closure of the sequence, and choose a projective smooth resolution $`X \to Z`$ (avoiding any smoothness assumption on $`Z`$ itself). Qualitative **`(V)`** gives logarithmic Kodaira dimension $`\bar{\kappa}(X) \le 0`$.
-3. **Transcendental case impossible.** Put $`A := R^2(10E + 1)^2 - 2(E + 1)^2 > 98 E^2 > 0`$. From `(PP)`, $`k_0 = (A - y^2) / (4 (u/M)(E + 1))`$ and $`t_0 = (E + 1) / k_0`$. If $`k_0`$ is transcendental over $`F(\mathbb{T})`$, the generic fibre $`Z_{\mathrm{gen}}`$ has coordinate ring $`F(\mathbb{T})[y, (A - y^2)^{-1}] \cong \mathbb{P}^1_y \setminus \{\infty, \pm\sqrt{A}\}`$ (geometrically irreducible with $`\bar{\kappa}(Z_{\mathrm{gen}}) = +1`$). By Fujino (2024, Theorem 6.3), $`\bar{\kappa}(X) \ge \bar{\kappa}(\mathbb{T}) + 1 = 1 > 0`$, a contradiction.
-4. **Algebraic case impossible.** Thus $`k_0, t_0, y`$ are algebraic over $`F(\mathbb{T})`$. By Fujino (2024, Theorem 9.3), after normalizing $`\mathbb{T}`$ in the function field of $`X`$ and splitting by a finite power map, we have $`k_0, t_0, y \in F(t_1, \dots, t_s)`$.
-   - On a general $`\{2, 5\}`$-torus, for any nonzero Laurent polynomial $`P = \sum_i c_i m_i`$ ($`c_i \in F^\times`$, $`m_i`$ distinct modulo $`F^\times`$), setting $`x_i = v_2(m_i)\log 2`$ and $`y_i = v_5(m_i)\log 5`$, the $`S`$-unit Subspace Theorem and product formula give $`\sum_{p \notin \{2,5\}} v_p(P)\log p = \max_i(x_i + y_i) - \min_i x_i - \min_i y_i + o(e)`$, which is $`o(e)`$ if and only if all $`(x_i, y_i)`$ coincide (a single monomial). Together with Laurent coprimality, $`k_0 t_0 = E + 1`$ ($`E = c W^d`$, $`c \in F_{>0}`$, $`d \ge 1`$, $`W`$ primitive on the decimal diagonal $`v_2(W) = v_5(W) = e/d + o(e)`$) forces $`k_0 = M_0 P_1(W)`$ with $`P_1 P_2 = c W^d + 1`$ and $`P_1(0) \neq 0`$. Using **both** $`v_2(k_0) = 0`$ and $`v_5(k_0) = 0`$ gives $`v_2(M_0) = v_5(M_0) = o(e)`$, hence $`M_0 \in F^\times`$ by the product formula. Absorbing $`M_0`$ into $`P_1`$ yields $`k_0 = P_1(W)`$ with $`P_1(0) > 0`$ (since $`c W^d + 1 > 0`$ on $`W > 0`$).
-   - Put $`V := u / M`$ and split on the divisible subgroup $`\langle W, R \rangle_{\mathbb{Q}} \cdot F^\times`$:
-     - **Subcase 4a ($`V \notin \langle W, R \rangle_{\mathbb{Q}} \cdot F^\times`$):** Extending a primitive basis for the saturation of $`\langle W, R \rangle`$ to a basis containing an independent coordinate $`U`$ appearing in $`V`$ with exponent $`\gamma \in \mathbb{Z} \setminus \{0\}`$, we have $`V = c_V W^\alpha R^\beta U^\gamma`$. Then `(PP)` becomes $`y^2 = \alpha_0 + \beta_0 U^\gamma`$ with $`\alpha_0 = A > 0`$ and $`\beta_0 \neq 0`$ independent of $`U`$. Clearing negative powers if $`\gamma < 0`$, the polynomial $`U^{|\gamma|}`$-factorization yields $`|\gamma| \ge 1`$ distinct simple nonzero roots over the algebraic closure of the base field, so it cannot be a square.
-     - **Subcase 4b ($`V \in \langle W, R \rangle_{\mathbb{Q}} \cdot F^\times`$):** Since both $`W`$ and $`R`$ lie on the decimal diagonal ($`v_2 = v_5 + o(e)`$), so does $`V`$. Write $`V = c_V W^\alpha R^\beta`$ ($`\alpha, \beta \in \mathbb{Q}`$, $`c_V \in F_{>0}`$). The window bound $`1 < k / 10^{m_3 - 1 - e} < 5000/4949`$ yields $`V P_1(W) \asymp E^{-1}`$, so $`\log_{10}(V)/e = -(d + d_1)\log_{10}(W)/e + o(1)`$ where $`d_1 = \deg_W P_1 \ge 0`$. If $`R`$ is multiplicatively independent of $`W`$ modulo $`F^\times`$, then $`\log_{10} W / e`$ and $`\log_{10} R / e`$ are $`\mathbb{Q}`$-linearly independent (by the product formula on the decimal diagonal), forcing $`\beta = 0`$ and $`V = c_u W^{-d-d_1}`$ ($`c_u \in F_{>0}`$); then `(PP)` becomes $`y^2 = \alpha_1(W) R^2 - \beta_1(W)`$ with $`\alpha_1, \beta_1 \in F(W)_{>0}`$, which has distinct simple roots in an independent coordinate of $`R`$ and cannot be a square. If instead $`R = c_R W^r`$ ($`r \in \mathbb{Q}_{\ge 0}`$, $`c_R \in F_{>0}`$), then $`V = c_u W^{-d-d_1}`$ ($`c_u \in F_{>0}`$); setting $`W = Z^q`$ to clear denominators of $`r`$, the unique lowest-degree term in $`Z`$ on the right-hand side of `(PP)` is $`-4 c_u P_1(0) Z^{-q(d+d_1)}`$ (degree $`\le -1`$), whose coefficient is **strictly negative** in the ordered field $`F`$, so it cannot be a square in $`F((Z))`$, nor in any purely transcendental extension thereof. $`\blacksquare`$
-
----
-
-## 3. Effective Bounds and Variational Limits on Proportional Prefix
-
-Let $`\mu := m_3 / e`$, $`\rho := s_3 / e \in [0, 1/2)`$, $`\kappa := (\log_{10} k_0) / e \in [0, 1]`$, $`f_2 := v_2(k) / m_3`$, and $`f_5 := v_5(k) / m_3 \in [0, 1/3]`$. From $`k \asymp 10^{m_3 - 1 - e}`$, we have $`\mu(1 - f_2 \log_{10} 2 - f_5 \log_{10} 5) = 1 + \kappa + o(1)`$.
+Let $`\mu := m_3 / e`$, $`\rho := s_3 / e \in [0, 1/2)`$, $`\kappa := (\log_{10} k_0) / e \in [0, 1]`$, $`f_2 := v_2(k) / m_3`$, and $`f_5 := v_5(k) / m_3 \in [0, 1/3]`$. From $`k \asymp 10^{m_3 - 1 - e}`$, we have $`\mu(1 - f_2 \log_{10} 2 - f_5 \log_{10} 5) = 1 + \kappa + o(1)`$. By [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md) (`Lemma P0` and `Theorems P5, P9`), every surviving proportional-prefix solution lies in **Case B ($`v_2(k) = m_3 - 1`$, odd $`e \ge 4{,}001`$)** and satisfies the exact $`b`$-elimination equation `(PP)`.
 
 1. **Dec 11 effective Vojta (unusable):** On the 4-dimensional variety $`X_{\mathrm{pp}}`$ defined by `(PP)` with $`w_0 := u/M \in \mathbb{G}_m`$, logarithmic 4-forms satisfy $`h_{K+D}(P) \ge \frac{1}{2} e \log 10 - O(1)`$. However, the single-target simulation-prime construction (Dec 11, Theorem 3.1(iii)) requires $`H \ge 900 \xi e^{399 \xi}`$. With $`\dim X_{\mathrm{pp}} = 4`$ and $`\varepsilon \lesssim 1/40`$ ($`\xi \ge 160`$), this forces **$`H \ge 10^{27730.52}`$**. Moreover, $`Z_{\mathrm{exc}} \subset \overline{X}_{\mathrm{pp}}`$ can have dimension $`\le 3`$ and contain $`\bar{\kappa} \le 0`$ components, so Theorem A alone does not even yield automatic decidability.
 2. **Three-term `abc` (Dec 11):**
-   - For $`S^2 + 2 k (E + 1) M (t + 2) = M^2 R^2 (10E + 1)^2`$, removing the exact $`\{2, 5\}`$-gcd ($`g = 2^{m_3 + v_2 + 2} 5^{m_3 + v_5}`$ in Case A, $`g = 2^{2m_3 + 2s_3} 5^{m_3 + v_5}`$ in Case B) yields global failure: **Case A $`\max q_{\mathrm{abc}} = 10/13 \approx 0.7692 < 1`$**, **Case B $`\max q_{\mathrm{abc}} \le 0.9576 < 1`$**.
+   - For $`S^2 + 2 k (E + 1) M (t + 2) = M^2 R^2 (10E + 1)^2`$, removing the exact $`\{2, 5\}`$-gcd ($`g = 2^{2m_3 + 2s_3} 5^{m_3 + v_5}`$ in Case B) yields global failure: **Case B $`\max q_{\mathrm{abc}} \le 0.9576 < 1`$** (and $`10/13 \approx 0.7692`$ in Case A).
    - The sole equation with $`q_{\mathrm{abc}} > 1`$ is the Case B auxiliary relation $`5^{m_3 - v_5} t_0 + 1 = 2^{m_3 + s_3 - 1} q_B`$, which satisfies $`q_{\mathrm{abc}} > 1`$ precisely when $`\kappa > \frac{1 - c - \rho \log_{10} 2}{1 + c}`$ where $`c := \frac{\log_5 2}{1 - f_5}`$:
      - Worst vertex $`(f_5 = 0, \rho = 0)`$: **$`\kappa > 0.39794`$** ($`\max q_{\mathrm{abc}} = 1.7565`$);
      - Best vertex $`(f_5 = 1/3, \rho = 1/2)`$: **$`\kappa > 0.12361`$** ($`\max q_{\mathrm{abc}} = 3.5877`$);
-     - Still governed by tower-4 (`EffectiveABC.lean`) / tower-6 (paper Theorem A) constants, with $`\kappa \le 0.1236`$ and **all of Case A untouched**.
-3. **Unramified $`z_1 = S / (M R (10E + 1))`$ contact-to-height ratios:** Strictly below the Roth threshold $`2`$ everywhere — Case A max $`0.6000`$ (finite places $`p = 2, 5`$) / $`1.0000`$ (including $`\infty`$); Case B max $`1.1460`$ (finite) / $`1.4859`$ (including $`\infty`$).
+     - Still governed by tower-4 (`EffectiveABC.lean`) / tower-6 (paper Theorem A) constants, with $`\kappa \le 0.1236`$ completely untouched (matching the unconditional `B-PP3` blind spot in [PROPORTIONAL_PREFIX.md](PROPORTIONAL_PREFIX.md)).
+3. **Unramified $`z_1 = S / (M R (10E + 1))`$ contact-to-height ratios:** Strictly below the Roth threshold $`2`$ everywhere — Case B max $`1.1460`$ (finite places $`p = 2, 5`$) / $`1.4859`$ (including $`\infty`$).
 4. **Cyclotomic Kummer spectral height inequalities (Dec 14, Theorem 10.2 & Lemma 10.3):** Setting $`x^d = -5^{m_3 - v_5} t_0`$ in Case B gives $`v_2(x^d - 1) \ge (m_3 + s_3 - 1)\log 2`$, $`h(x) = \frac{2}{d} e \log 10 + O(1)`$, and tame ramification cost $`D \le (1 - \kappa) e \log 10 + O(1)`$ for primes $`p \nmid 10 d`$:
    - **`d = 30` (11 layers, additive constant `40,000`):** worst vertex $`\kappa \ge 0.95 \implies e \lesssim 29{,}161`$ ($`\kappa \to 1: e \lesssim 9{,}553`$); best vertex $`\kappa \ge 0.90 \implies e \lesssim 15{,}366`$ ($`\kappa \to 1: e \lesssim 4{,}768`$);
    - **`d = 12` (3 layers, additive constant `10,000`):** best vertex works down to $`\kappa > 0.8603`$ ($`\kappa = 0.90 \implies e \le 44{,}706`$; $`\kappa \to 1: e \le 12{,}701`$);
@@ -84,11 +42,11 @@ Let $`\mu := m_3 / e`$, $`\rho := s_3 / e \in [0, 1/2)`$, $`\kappa := (\log_{10}
    - **Global variational floor across all cyclotomic $`d`$ and all layer profiles $`(N, a_1, \dots, a_N)`$:** For each layer $`i \ge 1`$ with nested interval $`I_i = [a_i, 2 - a_i)`$, write $`R(a) = \frac{1}{a} - \frac{1}{2-a}`$, $`J(a) = 1 - \frac{1}{2-a} - \frac{1}{2}\log(a(2-a))`$, and tame loss $`b_i = \lfloor i/2 \rfloor - \frac{1}{d}\mathbf{1}_{2 \mid i}`$. Since $`J'(a) = \frac{a}{2} R'(a)`$, the unique global maximizer of $`J(a) - c_i R(a)`$ on $`(0, 1]`$ is $`a_i^* = \min(1, 2 c_i)`$, automatically monotone ($`a_1^* \le a_2^* \le \dots`$). Solving over all $`d \ge 6`$ and $`N \ge 1`$ yields absolute floors:
      - Best vertex $`(f_5 = 1/3, \rho = 1/2)`$: **$`\kappa > 0.8049`$** (attained at $`d = 30, N = 7`$);
      - Worst vertex $`(f_5 = 0, \rho = 0)`$: **$`\kappa > 0.9154`$** (attained at $`d = 30, N = 9`$).
-     Hence **at least 80.5% of Case B and 100% of Case A are unreachable** by cyclotomic Kummer spectral inequalities regardless of $`d, N,`$ or interval choices.
+     Hence **at least 80.5% of Case B is unreachable** by cyclotomic Kummer spectral inequalities regardless of $`d, N,`$ or interval choices.
 
 ---
 
-## 4. One-Digit Prefixes (`Thm R3-C*`) Under Spectral Height Inequalities
+## 2. One-Digit Prefixes (`Thm R3-C*`) Under Spectral Height Inequalities
 
 Unconditionally, [EFFECTIVE_BOUND.md](EFFECTIVE_BOUND.md) proves $`10^k < 10^9 \cdot (3.99987)^m`$ ($`\delta = 1.3 \times 10^{-4}`$) via Bugeaud–Laurent (1996, Théorème 4), from the 2-adic equation
 
@@ -123,7 +81,7 @@ Removing the $`(\log b')^2`$ penalty via continuous frequency integration is a g
 
 ---
 
-## 5. External Preprint Scope and Three Structural Barriers
+## 3. External Preprint Scope and Three Structural Barriers
 
 Direct inspection of the public `openai/math` repository and Andrew Sutherland's Lean v4.34.1 verification logs (as of 2026-12-28) separates four distinct layers:
 

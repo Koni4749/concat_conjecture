@@ -6,4 +6,5 @@ import ConcatConjecture.Foundations.NormMod9
 import ConcatConjecture.Foundations.PadicLaws
 import ConcatConjecture.ProportionalPrefix
 import ConcatConjecture.ProportionalPrefixP5P6
+import ConcatConjecture.ProportionalPrefixP10P16
 import ConcatConjecture.GeneralBaseLaws

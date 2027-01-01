@@ -544,15 +544,14 @@ def concat3Base (k x₁ x₂ x₃ e₂ e₃ : ℕ) : ℕ :=
 end MuseSparkAudit
 
 /-!
-## Proportional Prefix Extension (`12_proportional_prefix_d_ne_e.md`)
+## Proportional Prefix Extension (`docs/PROPORTIONAL_PREFIX.md`)
 
 Formal Lean 4.36.0 verification of Theorems P1–P3:
 1. `proportional_prefix_b_dvd_b3_base` & `proportional_prefix_b_dvd_b3` (Theorem P1)
 2. `proportional_prefix_d_lt_e_false_base` & `proportional_prefix_d_lt_e_false` (Theorem P2)
 3. `proportional_prefix_d_eq_e_add_one_and_s3_nonneg` (Theorem P3(1))
-4. `proportional_prefix_padic_and_odd_k_mod4` & `proportional_prefix_sharp_k_bounds` (Theorem P3(3)–(4))
-5. `proportional_prefix_even_e_false` (Theorem P3(2))
-6. `p19_prime` & `proportional_prefix_e_le_20_false` (Theorem P4)
+4. `proportional_prefix_padic_and_odd_k_mod4` (Theorem P3(3)–(4))
+5. `proportional_prefix_even_e_false` & `proportional_prefix_odd_e_ge_three` (Theorem P3(2))
 
 Zero `sorry`, zero `admit`, zero `native_decide`, standard Lean axioms only.
 -/

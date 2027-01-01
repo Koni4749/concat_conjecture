@@ -253,7 +253,7 @@ Write $`V_3 := \{(D, u, v, w) \in \mathbb{A}^4 : u v w = 1 + D(u + v)\}`$ ($`D =
    ```math
    t = \frac{1 - s^2}{1 + s^2}, \quad r = \frac{99 - 101 t^2}{2}, \quad x = \frac{1 - t^2 + z^2}{t^2}, \quad y = r x, \quad D = \frac{x}{u}, \quad v = r u, \quad w = \frac{1 + x(1 + r)}{r u^2}
    ```
-   has generic fibre $`\mathbb{A}^1_z`$ over $`(u, s)`$ (hence **$`\bar\kappa(X_{\mathrm{kill}}) = -\infty`$**), represents $`\Delta_{\mathrm{dec}} = U_0^2 + V_0^2`$ identically over $`\mathbb{Q}(s, z)`$ with $`U_0 = \frac{z(20 s - z(1 + s^2))}{1 - s^2}`$ and $`V_0 = \frac{z(2 s + 10 z(1 + s^2))}{1 - s^2}`$, and carries **exact rational Branch A2 conic points inside the physical decimal window** (at $`r_1 = 2, s = \frac{1}{14}, z = \frac{1}{3}`$: $`x = 0.1340 \in (\frac{1}{10}, \frac{2}{5})`$, $`y = 0.0027 > 0`$, $`10 x r_2 = 0.7184 < 1`$, $`r_3 = 1.2023 > 1`$, exact sphere and word residual `0`). Geometrically, this is isomorphic to the DD moving-divisor barrier (`dd-moving-divisor.md`, §1).
+   has generic fibre $`\mathbb{A}^1_z`$ over $`(u, s)`$ (hence **$`\bar\kappa(X_{\mathrm{kill}}) = -\infty`$**), represents $`\Delta_{\mathrm{dec}} = U_0^2 + V_0^2`$ identically over $`\mathbb{Q}(s, z)`$ with $`U_0 = \frac{z(20 s - z(1 + s^2))}{1 - s^2}`$ and $`V_0 = \frac{z(2 s + 10 z(1 + s^2))}{1 - s^2}`$, and carries **exact rational Branch A2 conic points inside the physical decimal window** (at $`r_1 = 2, s = \frac{1}{14}, z = \frac{1}{3}`$: $`x = 0.1340 \in (\frac{1}{10}, \frac{2}{5})`$, $`y = 0.0027 > 0`$, $`10 x r_2 = 0.7184 < 1`$, $`r_3 = 1.2023 > 1`$, exact sphere and word residual `0`).
 
 ### 7.2 Barrier 2 ($`j = 1`$): Universal Two-Square Conic Family ($`\bar\kappa = 0`$)
 

@@ -1,0 +1,77 @@
+=== LARGE-SCALE EXACT-INTEGER 2-GENUS CONIC HUNTS FOR BASES 17 AND 20 (ZERO FLOATS) ===
+Date: 2027-01-01 | Engine: tools/concat_hunt.cpp (C++20, zero dependencies, 100% i64/i128/BigInt, 7-seed --selftest)
+Canonical source SHA256: 477f1624113912d0a1e6279d0228f0f91ad229649db6a5e8e5ca3ca3ee65fafa
+Combined lattice points searched (Bases 17 + 20, zero overlap): 776,014,792,937 (~776.01B) | VERIFIED COPRIME HITS = 0
+
+NOTE ON SCOPE: These are bounded empirical 2-genus conic counterexample searches (bounded L, c1, c2, e3, q, max_models,
+and bounded Pollard-Rho factorization budget per conic), not infinite-domain closure proofs. All skipped factorizations
+(skipped_factor) are transparently disclosed below.
+
+--------------------------------------------------------------------------------
+1. BASE 17 (prime, 17 == 1 mod 16) — GRAND TOTAL: 526,526,162,395 pts (~526.53B), 0 HITS
+--------------------------------------------------------------------------------
+[A] Prior local baseline (Python + C conic kernel, 327 slices, 0 hits):
+  - Local R1 (L <= 20,000):                     134 slices |   137,063 sol |   6,049,610,937 pts
+  - Local R2 (L <= 35,000):                     134 slices |   114,556 sol |   5,982,708,645 pts
+  - Local Targeted (59/68 slices completed):     59 slices |    81,845 sol |  23,885,985,488 pts
+  - Local Subtotal:                             327 slices |   333,464 sol |  35,918,305,070 pts (35.92B)
+
+[B] Standalone VM continuation (2-core Intel Xeon Platinum 8481C, Debian 12, g++ 12.2.0 -O3 -march=native, --threads 2):
+  - Disjoint continuation starting from total_pts = 0 at R0 (exact 9 remaining slices of Local Targeted T6B).
+  - Operational patch (SHA256 831076b2...aebc84ec): added contiguous intra-slice checkpointing (done_cfg_in_slice) and
+    worker max_minutes exit check only; zero changes to sweep_config, round schedules, filters, or run_selftest().
+  - Audit result across all 656 slices (R0-R6): total_dups = 0, total_jumps = 0, cumulative pts exact to the unit digit.
+
+  Round | Slices  | Cum. Configs | Cum. Lattice Points | Coverage Boundary Reached
+  ------+---------+--------------+---------------------+------------------------------------------------------------
+  R0    |   9/9   |       11,087 |         758,315,737 | Completes Local Targeted T6B (non-L|B min=1..6, max=17..34, e3=4)
+  R1    |  87/87  |      113,152 |      43,597,376,662 | L <= 45,000; L|B <= 46; non-L|B <= 32; c17 e3=7; deepq q <= 250
+  R2    |  95/95  |      223,802 |     102,255,094,044 | L <= 55,000; L|B <= 58; non-L|B <= 40; c17 e3=8; deepq q <= 350
+  R3    | 104/104 |      343,720 |     174,680,726,890 | L <= 65,000; L|B <= 70; non-L|B <= 48; c17 e3=9; deepq q <= 450
+  R4    | 112/112 |      472,711 |     263,465,614,163 | L <= 75,000; L|B <= 82; non-L|B <= 56; c17 e3=10; deepq q <= 550
+  R5    | 120/120 |      614,385 |     368,831,656,543 | L <= 85,000; L|B <= 94; non-L|B <= 64; c17 e3=11; deepq q <= 650
+  R6    | 129/129 |      766,340 |     490,607,857,325 | L <= 95,000; L|B <= 106 (asym <= 164); non-L|B <= 72 (deep e3<=9);
+        |         |              |                     | c17 e3 <= 12; deepq (c1,c2 <= 17, e3=1..5, L|B, all12) q <= 750
+
+  - VM R0-R6 Totals: 656/656 slices | 766,340 configs | 955,728 soluble conics | 490,607,857,325 pts (490.61B)
+  - Skipped factorizations (Pollard-Rho budget): 20 / 766,340 configs (0.0026%; visible log skips in high-e3 block e3=10..12)
+  - Completed timestamp: 2027-01-01 11:57:15 UTC | Hits: 0
+
+[C] Base-17 Grand Total (Local + VM R0-R6, zero overlap):
+  - 983 slices | 1,289,192 soluble conics | 526,526,162,395 lattice points (~526.53B) | HITS = 0
+
+--------------------------------------------------------------------------------
+2. BASE 20 (2^2 * 5) — GRAND TOTAL: 249,488,630,542 pts (~249.49B), 0 HITS
+--------------------------------------------------------------------------------
+[A] Prior local baseline (Python + C conic kernel, 588 slices, 0 hits):
+  - Local R1 (L <= 20,000):                     134 slices |   163,967 sol |   3,834,500,454 pts
+  - Local R2 (L <= 35,000):                     134 slices |   151,830 sol |   5,770,083,743 pts
+  - Local R3 (L <= 55,000):                     160 slices |   165,266 sol |   8,162,532,007 pts
+  - Local R4 (L <= 75,000):                     160 slices |   152,365 sol |  17,244,536,379 pts
+  - Local Subtotal:                             588 slices |   633,428 sol |  35,011,652,583 pts (35.01B)
+
+[B] Standalone VM continuation (4 vCPU AMD EPYC 9D25 KVM, Ubuntu 24.04.5, g++ 13.3.0 -O3 -march=native, --threads 4):
+  - Disjoint continuation starting from total_pts = 0 at R1 (strictly past Local R4: L > 75,000, e3 >= 9, c1,c2 > 42, etc.).
+  - Operational patch (SHA256 0351ad2c...84db16a4): split R4 deepq (q_lo, q_hi] into two disjoint halves
+    (q_lo, q_lo+75] and (q_lo+75, q_hi] (166 -> 171 slices) so checkpoints fit within VM restart windows; zero gaps/overlaps.
+  - SELF-TEST OK verified 33/33 startups (231 lines, 0 failures). Independent full-log parse: 0 duplicates, 0 jumps.
+
+  Round | Slices  | Cum. Configs | Cum. Sol. Conics | Cum. Lattice Points | Cum. Skip | Slice Time
+  ------+---------+--------------+------------------+---------------------+-----------+-----------
+  R1    | 127/127 |      247,281 |          212,870 |      35,537,908,860 |        42 |  22,145.2s
+  R2    | 140/140 |      527,472 |          443,672 |      83,234,722,264 |       111 |  30,215.1s
+  R3    | 153/153 |      828,622 |          698,157 |     144,359,715,266 |       213 |  40,637.6s
+  R4    | 171/171 |    1,167,758 |          981,481 |     214,476,977,959 |       350 |  46,878.8s
+
+  - Coverage Boundary Reached at R4: Direct-L <= 135,000 (q <= 33); L|B wide c1,c2 <= 90 (e3=1..4); e3=6 ring <= 44;
+    e3=7 ring <= 40; ultra-deep e3 <= 12 (c1,c2 <= 12, all12); non-L|B ring <= 36 (e3=1..4) & deep e3 <= 11 (c1,c2 <= 6);
+    deepq (c1,c2 <= 10, e3=5, L|B, all12) q <= 800.
+  - Skipped factorizations (Pollard-Rho budget): 350 / 1,167,758 configs (0.0300%). Independent full-log verification
+    confirms 350/350 (100%) occurred strictly in block (a) ultra-deep e3 in {9, 10, 11, 12} (43 slices); ALL other blocks
+    (e3 <= 7, wide L|B, non-L|B, deepq q <= 800, Direct-L <= 135,000) have skipped_factor = 0 (100% exact factorization).
+  - Completed timestamp: 2027-01-01 08:30:52 UTC | Hits: 0
+
+[C] Base-20 Grand Total (Local + VM R1-R4, zero overlap):
+  - 1,179 slices | 1,614,909 soluble conics | 249,488,630,542 lattice points (~249.49B) | HITS = 0
+
+=== SUMMARY: BASE 17 = 526,526,162,395 pts (0 hits) | BASE 20 = 249,488,630,542 pts (0 hits) | COMBINED = 776,014,792,937 pts ===
