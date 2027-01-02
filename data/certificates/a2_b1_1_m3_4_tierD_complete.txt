@@ -1,0 +1,49 @@
+=== ZERO-FLOAT CLOSURE: BASE-10 BRANCH A2 b1 = 1, m3 = 4 TIER D & FULL m3 = 4 COMPLETION (ALL m2 >= 2 -> INF) ===
+Date: 2027-01-02
+Coverage: Remaining 1,185/6,976 Case-A1 pairs (16.99%; all with 4 !| b3 and large shared prime p == 1 mod 4).
+          Combined with Part 1 + Tiers A-C (a2_b1_1_m3_4_tierAC.txt) and b1 = 2 (a2_b1_2_m3_4.txt),
+          100% of Base-10 Branch A2 m3 = 4 (all b1 in {1, 2}, all m2 >= 2 -> inf) is CLOSED with 0 solutions.
+
+[TIER D EXECUTION (flags=2: ExactAllP + Theorem A2-15 Mod-27 3-adic sieve, 8 workers, 24,979.89s = 6.94h, ZERO FLOATS)]
+  Pairs completed: 1,185/1,185 (missing=0, extra=0; max len(a3_list)=4,553 <= 12,000 buffer)
+  C kernel flags=2 audit: 154,332 valid killed (b3%27, c2%27, a1, q%27, a3%27, r3) states checked, 0 false kills
+  qs_passed=5,020,656,196, effective_tuples=3,197,152,521,929 (4.43x vs 14.16T baseline est.; 10.70x vs 34.22T raw)
+  dll_survivors=135,713, raw_real_survivors=1 -> TRUE_SURVIVORS=0
+
+[TIER D SUB-BUCKET BREAKDOWN (a = v2(b3), b3 % 3, b3 % 9 if b3 % 3 == 2)]
+  (0, 0, -1): pairs=192, qs=  231,929,710, eff_tup=  134,858,983,546, dll= 6,381
+  (0, 1, -1): pairs=303, qs=1,161,746,198, eff_tup=  642,076,322,514, dll=22,786
+  (0, 2,  2): pairs=100, qs=  819,845,266, eff_tup=  569,659,231,159, dll=23,466
+  (0, 2,  5): pairs= 98, qs=  797,802,401, eff_tup=  559,982,370,455, dll=25,920
+  (0, 2,  8): pairs=104, qs=  901,499,714, eff_tup=  759,678,801,196, dll=34,919
+  (1, 0, -1): pairs= 91, qs=   63,821,760, eff_tup=   25,068,711,400, dll= 1,301
+  (1, 1, -1): pairs=151, qs=  323,631,209, eff_tup=  125,629,098,733, dll= 4,478
+  (1, 2,  2): pairs= 46, qs=  227,363,903, eff_tup=  109,607,486,143, dll= 4,944
+  (1, 2,  5): pairs= 48, qs=  234,452,285, eff_tup=  119,380,113,296, dll= 5,462
+  (1, 2,  8): pairs= 52, qs=  258,563,750, eff_tup=  151,211,403,487, dll= 6,056
+
+[STANDALONE KILL CERTIFICATE FOR THE SOLE RAW SURVIVOR]
+  Candidate: (b3=8381, c2=8381, a1=4, q=674714627, a3=11739, mlo=4194304, mhi=4194304)
+  Note: 8381 = 17^2 * 29, gcd(a3, b3) = 1, mlo = mhi = 2^22 (r = m2 + 4 == 22 mod 60).
+        q = 674714627 is prime (ord_q(10) = 337,357,313 > 100,000, beyond engine dlog cap;
+        exact BSGS dlog_10(-8381 mod q) = 145,311,083). Primes {151, 601, 4201} have 5^2 | ord_p(10),
+        outside the period-10080 chain (v5(10080) = 1).
+  D = S0^2 - (q + U)^2 = 127,052,000,234,510,871, K = a1^2*b3^2 + a3^2 = 1,261,662,697
+  P(E) = (q*b3*(a1*E + a3))^2 + D*K*(E + b3)^2
+  Standalone mod-600 kill (ALL 600/600 classes eliminated, NO 3-adic or dlog needed):
+    {7: 300, 11: 100, 31: 60, 37: 80, 61: 20, 101: 20, 151: 12, 211: 4, 601: 2, 4201: 2} -> 0 survivors
+  Explicit minimal kill on DLL survivor class r = m2 + 4 == 22 (mod 60):
+    r ==  22 (mod 300): P(10^22)  == 3874 (mod 4201), Legendre = -1
+    r ==  82 (mod 300): P(10^82)  ==   19 (mod  601), Legendre = -1
+    r == 142 (mod 300): P(10^142) ==  115 (mod  151), Legendre = -1
+    r == 202 (mod 300): P(10^202) ==  147 (mod  151), Legendre = -1
+    r == 262 (mod 300): P(10^262) ==  113 (mod  151), Legendre = -1
+
+[GLOBAL BRANCH A2 m3 = 4 GRAND TOTAL (ALL b1 in {1, 2}, ALL m2 >= 2 -> INF)]
+  b1 = 2, m3 = 4:       b3=  195, pairs=  315/  315, qs=   53,113,904, eff_tup=   19,329,888,384, dll=  2,869, TRUE_SURVIVORS=0 (   972.96s)
+  b1 = 1, Tiers A-C:    b3=2,893*,pairs=5,791/6,976, qs=   79,059,465, eff_tup=   51,896,504,009, dll=  7,609, TRUE_SURVIVORS=0 ( 3,211.77s)
+  b1 = 1, Tier D:       b3=1,124*,pairs=1,185/6,976, qs=5,020,656,196, eff_tup=3,197,152,521,929, dll=135,713, TRUE_SURVIVORS=0 (24,979.89s)
+  b1 = 1 Subtotal:      b3=4,017, pairs=6,976/6,976, qs=5,099,715,661, eff_tup=3,249,049,025,938, dll=143,322, TRUE_SURVIVORS=0 (28,191.66s)
+  COMBINED m3 = 4:      b3=4,212, pairs=7,291/7,291, qs=5,152,829,565, eff_tup=3,268,378,914,322, dll=146,191, TRUE_SURVIVORS=0 (29,164.62s = 8.10h)
+=== ZERO_FLOATS=YES | TRUE_SURVIVORS=0 | ALL m3 <= 4 CLOSED ===
+(*2,893 admissible b3 fully sealed by Tiers A-C alone; remaining 1,124 completed by Tier D.)
